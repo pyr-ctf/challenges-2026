@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bureau des Guides du Balaïtous{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <div class="inner">
+      <div>
+        <a href="{{ url_for('index') }}">Accueil</a>
+        <a href="{{ url_for('postuler') }}">Postuler</a>
+      </div>
+      <div class="account">
+        {% if user %}
+          <a href="{{ url_for('profil') }}">{{ user.username }}</a>
+          <a href="{{ url_for('deconnexion') }}">Déconnexion</a>
+        {% else %}
+          <a href="{{ url_for('connexion') }}">Connexion</a>
+          <a href="{{ url_for('inscription') }}">Créer un compte</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="banner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-name">Bureau des Guides du Balaïtous</span>
+        <span class="brand-sub">Guides de haute montagne - Pyrénées - Depuis 1987</span>
+      </a>
+    </div>
+    <nav class="menu">
+      <div class="inner">
+        <a href="{{ url_for('index') }}">Accueil</a>
+        <a href="{{ url_for('postuler') }}">L'offre</a>
+        {% if user %}
+        <a href="{{ url_for('profil') }}">Mon profil</a>
+        {% endif %}
+        <a class="cta" href="{{ url_for('postuler') }}">Postuler</a>
+      </div>
+    </nav>
+  </header>
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Bureau des Guides du Balaïtous - 7, rue du Gave - 64440 Laruns</p>
+      <p>Tél. : 05 59 00 31 44 - contact@guides-balaitous.fr</p>
+      <p><a href="{{ url_for('admin_login_page') }}">Espace recruteur</a></p>
+      <p class="fiction">Site fictif - PYR-CTF 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

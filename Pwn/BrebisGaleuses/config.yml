@@ -1,0 +1,12 @@
+name: '[1/2] Brebis Galeuses'
+category: Pwn
+points: 150
+type: static
+description: |
+  La coopérative pastorale échange sa légendaire Tomme d'Or contre 1000 brebis. Le vieux berger t'en confie 10.
+
+  Il tient son registre à la main, consciencieusement... tant qu'on ne lui parle pas à plusieurs.
+
+  Le berger t'attend sur Discord. Tape `/rules` pour les règles, puis `/start` avec le code de ton équipe.
+
+  Format du flag : `pyr-ctf{FLAG}`

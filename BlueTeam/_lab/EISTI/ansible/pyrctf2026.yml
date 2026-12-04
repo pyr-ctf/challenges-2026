@@ -1,0 +1,337 @@
+---
+# PYR-CTF 2026 specific configuration playbook
+# This handles all the special setup for the Eisti lab
+
+# Remove Windows Defender from the Windows hosts. This is a blue-team lab: the attack must
+# succeed and leave its tools on disk as artefacts (GodPotato for challenge 4, the LSASS dump,
+# etc.). Defender's real-time protection otherwise quarantines them, and Tamper Protection
+# reverts Set-MpPreference, so the feature is uninstalled outright. The SOC telemetry comes from
+# Elastic Defend (detect mode) + Sysmon, not from Windows Defender.
+- name: Remove Windows Defender from the Windows hosts
+  hosts: dc01:srv01
+  gather_facts: no
+  tasks:
+    - name: Uninstall the Windows-Defender feature
+      ansible.windows.win_feature:
+        name: Windows-Defender
+        state: absent
+      register: defender_removed
+
+    - name: Reboot to finish removing Defender
+      ansible.windows.win_reboot:
+        reboot_timeout: 600
+        post_reboot_delay: 30
+      when: defender_removed.reboot_required | default(false)
+
+# Windows' automatic disk cleanup (SilentCleanup task -> cleanmgr /autoclean, plus Storage Sense)
+# deletes C:\Windows\Temp files older than 7 days: on the 2026-11-14 run it removed gp.exe (Q8,
+# Velociraptor collection came back empty), LockBit.exe (Q12, its autostart breaks at the next
+# reboot) and winpmem on 2026-11-22. The attack's artefacts must outlive the gap between the
+# simulation and the event, so the cleanup is switched off. Idempotent; missing tasks ignored.
+- name: Keep the attack artefacts on disk (no automatic disk cleanup)
+  hosts: dc01:srv01
+  gather_facts: no
+  tasks:
+    - name: Disable the SilentCleanup and Storage Sense scheduled tasks
+      ansible.windows.win_powershell:
+        script: |
+          $Ansible.Changed = $false
+          foreach ($t in @(@('\Microsoft\Windows\DiskCleanup\', 'SilentCleanup'),
+                           @('\Microsoft\Windows\DiskFootprint\', 'StorageSense'))) {
+            $task = Get-ScheduledTask -TaskPath $t[0] -TaskName $t[1] -ErrorAction SilentlyContinue
+            if ($task -and $task.State -ne 'Disabled') {
+              Disable-ScheduledTask -InputObject $task | Out-Null
+              $Ansible.Changed = $true
+            }
+          }
+
+# iis_user must exist before srv01 references it (Remote Management Users), so create it first.
+- name: Create the leaked iis_user domain account (must precede srv01 config)
+  hosts: dc01
+  gather_facts: no
+  tasks:
+    - name: Create the leaked iis_user domain account
+      community.windows.win_domain_user:
+        name: iis_user
+        firstname: IIS
+        surname: Service
+        password: "2is_1S_secure?FOR_SURE!"
+        password_never_expires: true
+        update_password: always
+        groups:
+          - Domain Users
+        groups_action: add
+        state: present
+        path: "CN=Users,DC=EISTI,DC=PYR"
+
+    # Background activity (2026-12-01): business accounts whose credentials the "user activity"
+    # task on SINGLEDC uses (files/noise/activite_utilisateurs.ps1, same passwords). Plain
+    # Domain Users; never Domain Admins (Q13), never christophe / iis_user (Q4, Q10, Q11).
+    - name: Create the business accounts (background activity)
+      community.windows.win_domain_user:
+        name: "{{ item.u }}"
+        firstname: "{{ item.first }}"
+        surname: "{{ item.last }}"
+        password: "{{ item.p }}"
+        password_never_expires: true
+        update_password: on_create
+        attributes:
+          department: "{{ item.dept }}"
+          title: "{{ item.title }}"
+        state: present
+        path: "CN=Users,DC=EISTI,DC=PYR"
+      loop:
+        - { u: m.lefebvre, first: Martine, last: LEFEBVRE, p: "Dir!Lefebvre-2026#", dept: Direction, title: Directrice generale }
+        - { u: l.girard,   first: Lucie,   last: GIRARD,   p: "Assist@Girard-77pz", dept: Direction, title: Assistante de direction }
+        - { u: j.martin,   first: Julien,  last: MARTIN,   p: "Daf#Martin-2026!q", dept: Direction, title: Directeur administratif et financier }
+        - { u: s.bernard,  first: Sophie,  last: BERNARD,  p: "Rh-Bernard!2026xw", dept: Ressources humaines, title: Responsable RH }
+        - { u: t.petit,    first: Thomas,  last: PETIT,    p: "Compta#Petit-91kz", dept: Comptabilite, title: Comptable }
+        - { u: a.moreau,   first: Antoine, last: MOREAU,   p: "Info!Moreau-2026vv", dept: Informatique, title: Technicien informatique }
+      loop_control:
+        label: "{{ item.u }}"
+      no_log: true
+
+    # The intranet name the background activity (and the scenario text) uses: it did not
+    # resolve in the domain (the simulation only ever used srv01's IP). 2026-12-01.
+    - name: DNS record pronote.eisti.pyr -> FILESERVER (IIS intranet)
+      ansible.windows.win_shell: |
+        $ip = '{{ hostvars['srv01']['ansible_host'] }}'
+        $r = Get-DnsServerResourceRecord -ZoneName 'eisti.pyr' -Name 'pronote' -RRType A -ErrorAction SilentlyContinue
+        if (-not $r) { Add-DnsServerResourceRecordA -ZoneName 'eisti.pyr' -Name 'pronote' -IPv4Address $ip; 'added' }
+        elseif ($r.RecordData.IPv4Address.IPAddressToString -ne $ip) {
+          Remove-DnsServerResourceRecord -ZoneName 'eisti.pyr' -Name 'pronote' -RRType A -Force
+          Add-DnsServerResourceRecordA -ZoneName 'eisti.pyr' -Name 'pronote' -IPv4Address $ip; 'updated' }
+        else { 'present' }
+      register: pronote_dns
+      changed_when: pronote_dns.stdout | trim != 'present'
+
+    - name: Create the Direction group
+      community.windows.win_domain_group:
+        name: Direction
+        scope: global
+        category: security
+        path: "CN=Users,DC=EISTI,DC=PYR"
+        state: present
+
+    - name: Put the Direction staff in the Direction group
+      community.windows.win_domain_group_membership:
+        name: Direction
+        members: [m.lefebvre, l.girard, j.martin]
+        state: present
+
+- name: Configure FILESERVER (File Server)
+  hosts: srv01
+  gather_facts: no
+  tasks:
+    - name: Copy OUTILS_IT directory
+      win_copy:
+        src: ../ad/EISTI/files/srv01/OUTILS_IT
+        dest: C:\
+
+    # Sensitive documents share (exfiltration target, scenario phase 8). Plain fake
+    # HR/finance docs; the exfiltration phase pulls exactly this share, not C$.
+    - name: Create the Direction share folder
+      ansible.windows.win_file:
+        path: C:\Shares\Partage_Direction
+        state: directory
+
+    - name: Copy the sensitive documents into the share
+      ansible.windows.win_copy:
+        src: ../ad/EISTI/files/srv01/Partage_Direction/
+        dest: C:\Shares\Partage_Direction\
+
+    - name: Publish the Direction SMB share (domain users can read)
+      ansible.windows.win_share:
+        name: Partage_Direction
+        description: Documents Direction - CONFIDENTIEL
+        path: C:\Shares\Partage_Direction
+        list: true
+        read: "EISTI\\Domain Users"
+        full: "EISTI\\Domain Admins"
+
+    # Q15 (exfiltration): without these two audit subcategories srv01 logs no 5140/5145, so the
+    # stolen files from Partage_Direction could only be guessed (2026-11-09). GUIDs, not names:
+    # auditpol subcategory names are localized. Must run before the simulation.
+    - name: Audit SMB share access (File Share + Detailed File Share, events 5140/5145)
+      ansible.windows.win_shell: |
+        auditpol /set /subcategory:"{0CCE9224-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable
+        auditpol /set /subcategory:"{0CCE9244-69AE-11D9-BED3-505054503030}" /success:enable /failure:enable
+      changed_when: false
+
+    # Q15 (2026-12-01): the attacker compresses part of Partage_Direction on the server before
+    # taking it, so the question is "which files were read just before the archive appeared".
+    # Local reads only show with the File System subcategory + a SACL (event 4663 per file,
+    # with the reading process and account). SID S-1-1-0 = Everyone, any OS language.
+    - name: Audit reads in Partage_Direction (File System + SACL, event 4663)
+      ansible.windows.win_shell: |
+        auditpol /set /subcategory:"{0CCE921D-69AE-11D9-BED3-505054503030}" /success:enable
+        $everyone = New-Object System.Security.Principal.SecurityIdentifier('S-1-1-0')
+        $rule = New-Object System.Security.AccessControl.FileSystemAuditRule($everyone, 'ReadData', 'ContainerInherit,ObjectInherit', 'None', 'Success')
+        $acl = Get-Acl -Path C:\Shares\Partage_Direction -Audit
+        $acl.SetAuditRule($rule)
+        Set-Acl -Path C:\Shares\Partage_Direction -AclObject $acl
+      changed_when: false
+
+    # Background activity: a common share every employee reads (files/noise).
+    - name: Create the Commun share folder
+      ansible.windows.win_file:
+        path: C:\Shares\Commun
+        state: directory
+
+    - name: Copy the common documents
+      ansible.windows.win_copy:
+        src: ../ad/EISTI/files/srv01/Commun/
+        dest: C:\Shares\Commun\
+
+    - name: Publish the Commun SMB share (domain users can read)
+      ansible.windows.win_share:
+        name: Commun
+        description: Documents communs
+        path: C:\Shares\Commun
+        list: true
+        read: "EISTI\\Domain Users"
+        full: "EISTI\\Domain Admins"
+
+    - name: Create the supervision scripts folder
+      ansible.windows.win_file:
+        path: C:\ProgramData\EISTI\Supervision
+        state: directory
+
+    - name: Stage the server maintenance script (background activity)
+      ansible.windows.win_copy:
+        src: ../ad/EISTI/files/noise/maintenance_serveur.ps1
+        dest: C:\ProgramData\EISTI\Supervision\maintenance_serveur.ps1
+
+    - name: Schedule the server maintenance (every 20 min, SYSTEM)
+      community.windows.win_scheduled_task:
+        name: EISTI-MaintenanceServeur
+        description: Supervision - verifications de routine du serveur
+        actions:
+          - path: powershell.exe
+            arguments: -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\EISTI\Supervision\maintenance_serveur.ps1
+        triggers:
+          - type: daily
+            start_boundary: '2026-09-01T00:00:00'
+            random_delay: PT5M
+            repetition:
+              interval: PT20M
+              duration: P1D
+              stop_at_duration_end: false
+        username: SYSTEM
+        execution_time_limit: PT10M
+        state: present
+        enabled: true
+
+    # iis_user is the account whose credentials the web app leaks (.git/config.txt). It must
+    # be a REAL, low-privilege domain account so the leaked credential actually works (it
+    # opens the Basic-auth upload endpoint, then the discovery phase validates it over WinRM):
+    # it is NOT a local admin, so it does not shortcut the webshell -> potato -> SYSTEM path.
+    - name: Allow iis_user to log on remotely (WinRM) on srv01
+      ansible.windows.win_group_membership:
+        name: Remote Management Users
+        members:
+          - "EISTI\\iis_user"
+        state: present
+      retries: 5
+      delay: 20
+      register: iis_user_winrm
+      until: iis_user_winrm is succeeded
+
+    # Ransomware artefact (Q8 ransom note, Q12 LockBit.exe in RAM): since 2026-12-02 the
+    # attacker deploys both in the last attack phase (simulation/phases/impact.sh), so they
+    # come after the intrusion in the timeline. Nothing is staged here any more.
+
+    - name: Create Flag directory on FILESERVER
+      win_file:
+        path: C:\Flag
+        state: directory
+
+    - name: Copy flag to FILESERVER
+      win_copy:
+        src: ../ad/EISTI/files/srv01/flag2.txt
+        dest: C:\Flag\flag.txt
+
+- name: Configure SINGLEDC (Domain Controller)
+  hosts: dc01
+  gather_facts: no
+  tasks:
+    - name: Setup Admin Task scheduled task
+      community.windows.win_scheduled_task:
+        name: AdminTask
+        description: Execute admin_task avec un compte domain admin
+        actions:
+          - path: C:\Temp\admin_task.ps1
+        triggers:
+        - type: daily
+          start_boundary: '2026-09-01T00:00:00'
+          repetition:
+            interval: PT3M
+            duration: P1D
+            stop_at_duration_end: false
+        username: "EISTI\\christophe"
+        password: "intercecyteg1604892008"
+        run_level: highest
+        logon_type: password
+        state: present
+
+    - name: Set Machine Account Quota to 0
+      win_shell: |
+        Import-Module ActiveDirectory
+        Set-ADDomain -Identity eisti.pyr -Replace @{"ms-DS-MachineAccountQuota"="0"}
+      ignore_errors: yes
+
+    - name: Create Flag directory on SINGLEDC
+      win_file:
+        path: C:\Flag
+        state: directory
+
+    - name: Copy flag to SINGLEDC
+      win_copy:
+        src: ../ad/EISTI/files/dc01/flag3.txt
+        dest: C:\Flag\flag.txt
+
+
+# Background activity (2026-12-01): every 5 min (+ random), 1 to 3 employees browse the IIS
+# intranet, open documents on FILESERVER's shares with their own credentials and query the
+# directory (files/noise/activite_utilisateurs.ps1). Runs from provisioning through the event,
+# so the attack (simulation/run.sh, 1 h later, spread over ~2 h) sits in realistic traffic.
+# The script's guards keep every question answerable (see its header).
+- name: Background user activity
+  hosts: dc01
+  gather_facts: no
+  tasks:
+    - name: Create the supervision scripts folder
+      ansible.windows.win_file:
+        path: C:\ProgramData\EISTI\Supervision
+        state: directory
+
+    - name: Stage the user activity script
+      ansible.windows.win_copy:
+        src: ../ad/EISTI/files/noise/activite_utilisateurs.ps1
+        dest: C:\ProgramData\EISTI\Supervision\activite_utilisateurs.ps1
+
+    - name: Restrict the script folder (it holds the business accounts' passwords)
+      ansible.windows.win_shell: |
+        icacls C:\ProgramData\EISTI\Supervision /inheritance:r /grant:r "SYSTEM:(OI)(CI)F" "*S-1-5-32-544:(OI)(CI)F" | Out-Null
+      changed_when: false
+
+    - name: Schedule the user activity (every 5 min, SYSTEM)
+      community.windows.win_scheduled_task:
+        name: EISTI-ActiviteUtilisateurs
+        description: Supervision - activite des postes (simulation de charge)
+        actions:
+          - path: powershell.exe
+            arguments: -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\ProgramData\EISTI\Supervision\activite_utilisateurs.ps1
+        triggers:
+          - type: daily
+            start_boundary: '2026-09-01T00:00:00'
+            random_delay: PT3M
+            repetition:
+              interval: PT5M
+              duration: P1D
+              stop_at_duration_end: false
+        username: SYSTEM
+        execution_time_limit: PT15M
+        multiple_instances: 2
+        state: present
+        enabled: true

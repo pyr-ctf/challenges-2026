@@ -1,0 +1,15 @@
+name: Fix The Flow
+category: Realist
+points: 300
+type: docker (une instance par équipe)
+port: 80
+description: |
+  Les agences de **Transpyr Logistique** déclarent leurs incidents via une API montée en vitesse dans n8n. Le pentest est sans appel : authentification absente, injection de commande, alertes détournables, fuite d'informations internes.
+
+  Vous avez les clés de l'éditeur n8n. **Corrigez le workflow** pour qu'il respecte le contrat de l'API, sans casser le service, puis lancez l'audit : s'il est entièrement au vert, il vous donne le flag.
+
+  Le contrat de l'API, vos identifiants et l'audit sont sur la page d'accueil de votre instance.
+
+  Format du flag : `pyr-ctf{FLAG}`
+
+  /!\ L'instance met environ 2 minutes à démarrer /!\

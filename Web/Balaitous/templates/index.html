@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Recrutement - Bureau des Guides du Balaïtous{% endblock %}
+{% block content %}
+<div class="offre-banner">
+  <p style="font-style:italic;color:var(--or);margin:0 0 6px;font-size:20px;">Devien guida de montanha !</p>
+  <h1>Recrutement - Guide de Haute Montagne</h1>
+  <p class="lieu">Poste basé à Laruns (64) - Saison 2027</p>
+</div>
+
+<div class="card">
+  <h2>Le Bureau des Guides</h2>
+  <p>Fondé en 1987, le Bureau des Guides du Balaïtous accompagne chaque année plus de 2 000 passionnés sur les sommets des Pyrénées. Alpinisme, randonnée glaciaire, ski de montagne, escalade : notre équipe de 12 guides diplômés intervient sur l'ensemble de la chaîne, du Pic du Midi d'Ossau au Canigou.</p>
+  <p>Nous recherchons un(e) guide pour renforcer l'équipe sur la saison estivale 2027.</p>
+</div>
+
+<div class="details">
+  <section class="card">
+    <h3>Profil recherché</h3>
+    <ul>
+      <li>Diplôme d'État de guide de haute montagne (DE GHM)</li>
+      <li>Expérience de 2 saisons minimum en encadrement</li>
+      <li>Maîtrise du français et de l'anglais (espagnol apprécié)</li>
+      <li>Premiers secours en milieu isolé (WAFA ou équivalent)</li>
+      <li>Permis B</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>Conditions</h3>
+    <ul>
+      <li>Contrat saisonnier : juin à octobre 2027</li>
+      <li>Rémunération : selon expérience et grille SNGRGE</li>
+      <li>Hébergement fourni au refuge du Balaïtous (2 630 m)</li>
+      <li>Matériel technique fourni</li>
+      <li>Encadrement de 4 à 6 sorties par semaine</li>
+    </ul>
+  </section>
+</div>
+
+<div class="card">
+  <h2>Comment postuler</h2>
+  <p>Créez votre compte sur notre portail, puis déposez votre candidature avec votre <strong>CV au format PDF</strong>. Les candidatures sont traitées par ordre d'arrivée.</p>
+  <p style="margin-top: 16px;">
+    {% if user %}
+      <a class="button" href="{{ url_for('postuler') }}">Déposer ma candidature</a>
+    {% else %}
+      <a class="button" href="{{ url_for('inscription') }}">Créer un compte</a>
+      <a class="button secondary" href="{{ url_for('connexion') }}">J'ai déjà un compte</a>
+    {% endif %}
+  </p>
+</div>
+{% endblock %}

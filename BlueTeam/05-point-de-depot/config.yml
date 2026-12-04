@@ -1,0 +1,10 @@
+name: '[5/12] Le point de dépôt'
+category: BlueTeam
+points: 100
+type: investigation (lab Ludus partagé)
+description: |
+  Avec ces identifiants volés, l'attaquant a accédé à une fonctionnalité protégée de l'application web et s'en est servi pour téléverser un webshell. Par quel page est-il passé ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{index.html}`

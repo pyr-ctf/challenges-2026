@@ -1,0 +1,11 @@
+name: Trousseau
+category: Misc
+points: 150
+type: docker (une instance par équipe)
+port: 5000
+description: |
+  ![Les goodies PYR-CTF](image.png)
+
+  Il n'y a rien à voir sur les pages de l'instance : le flag est à un chemin qu'il faut connaître.
+
+  Format du flag : `pyr-ctf{FLAG}`

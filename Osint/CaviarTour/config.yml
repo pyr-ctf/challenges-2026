@@ -1,0 +1,15 @@
+name: Caviar Tour
+category: Osint
+points: 300
+type: docker (une instance par équipe)
+port: 5000
+description: |
+  9 photos, 9 lieux, 9 détails caviardés.
+
+  Pour chaque photo, retrouvez où elle a été prise, puis l'élément masqué (un panneau, une couleur, ...) et choisissez la bonne réponse parmi les 4 proposées.
+
+  Une fois les 9 réponses choisies, le questionnaire vous donne un flag, qui n'est le bon que si les 9 réponses sont justes en même temps. Soumettez-le ici : une mauvaise réponse bloque les soumissions pendant 5 minutes, puis 10, 20, 40... : le délai double à chaque nouvelle erreur.
+
+  Lancez votre instance pour accéder au questionnaire.
+
+  Format du flag : `pyr-ctf{FLAG}`

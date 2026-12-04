@@ -1,0 +1,10 @@
+name: '[BONUS] Compte fantôme'
+category: BlueTeam
+points: 150
+type: investigation (lab Ludus partagé)
+description: |
+  Pour conserver un accès, l'attaquant a créé un **compte de secours** et l'a ajouté au groupe *Domain Admins*. Quel est le **nom** de ce compte ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{username}`

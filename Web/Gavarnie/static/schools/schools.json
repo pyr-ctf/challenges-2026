@@ -1,0 +1,87 @@
+[
+ {
+  "slug": "cesi",
+  "name": "CESI",
+  "color": "#f0d200"
+ },
+ {
+  "slug": "cy-cergy-paris-universite",
+  "name": "CY Cergy Paris Université",
+  "color": "#64ac1e"
+ },
+ {
+  "slug": "cy-tech",
+  "name": "CY Tech",
+  "color": "#1d5fa8"
+ },
+ {
+  "slug": "cybersup",
+  "name": "Cybersup",
+  "color": "#f06018"
+ },
+ {
+  "slug": "efrei",
+  "name": "EFREI",
+  "color": "#377fbc"
+ },
+ {
+  "slug": "esatic",
+  "name": "ESATIC",
+  "color": "#1890f0"
+ },
+ {
+  "slug": "esatic-iit",
+  "name": "ESATIC + IIT",
+  "color": "#d81818"
+ },
+ {
+  "slug": "esig",
+  "name": "ESIG",
+  "color": "#e8c800"
+ },
+ {
+  "slug": "esilv",
+  "name": "ESILV",
+  "color": "#c8003a"
+ },
+ {
+  "slug": "esprit",
+  "name": "ESPRIT",
+  "color": "#c80000"
+ },
+ {
+  "slug": "grenoble-inp-esisar",
+  "name": "Grenoble INP – Esisar",
+  "color": "#7a0063"
+ },
+ {
+  "slug": "insa",
+  "name": "INSA",
+  "color": "#e52620"
+ },
+ {
+  "slug": "ipnet-institute-of-technology",
+  "name": "iPNet Institute of Technology",
+  "color": "#7f8fd8"
+ },
+ {
+  "slug": "universite-paris-cite",
+  "name": "Université Paris Cité",
+  "color": "#8a1438"
+ },
+ {
+  "slug": "universite-savoie-mont-blanc",
+  "name": "Université Savoie Mont Blanc",
+  "color": "#3c3cc8"
+ },
+ {
+  "slug": "upf-universite-polynesie-francaise",
+  "name": "Université de la Polynésie française",
+  "color": "#0060a8"
+ },
+ {
+  "slug": "uppa-universite-pau-pays-adour",
+  "name": "UPPA",
+  "color": "#a8a800"
+ }
+]

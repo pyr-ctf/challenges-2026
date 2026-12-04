@@ -1,0 +1,16 @@
+name: '[12/12] Analyse mémoire'
+category: BlueTeam
+points: 200
+type: investigation (lab Ludus partagé)
+description: |
+  Dernière étape : une capture de la **mémoire vive (RAM)** du serveur compromis a été réalisée par l'équipe de réponse à incident et chargée dans **Volweb**.
+
+  Le chiffreur est encore en mémoire, et il a pris soin de ne rien laisser sur le disque ni dans les logs. Pour clore l'enquête, le CERT a besoin de trois éléments que seule la RAM peut encore fournir :
+
+  1. son **marqueur d'infection** (l'objet qui l'empêche de chiffrer deux fois la même machine) : la partie hexadécimale de son nom ;
+  2. le **mot de passe d'accès** que l'opérateur lui a fourni pour qu'il accepte de démarrer, sans jamais le passer en ligne de commande ;
+  3. le **port UDP** sur lequel il attend les autres chiffreurs du réseau pour se coordonner.
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{MARQUEUR_MOTDEPASSE_PORT}` — exemple : `pyr-ctf{1A2B3C4D_0123456789abcdef_45678}`

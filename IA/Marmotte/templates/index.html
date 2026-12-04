@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marmotte · Maison Larrouy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">▲</span>
+      <div>
+        <div class="name">Marmotte <span class="ver">v2.3</span></div>
+        <div class="sub">Assistante de la Maison Larrouy</div>
+      </div>
+    </div>
+    <div class="shield" title="Chaque message est analysé avant d'atteindre le modèle">🛡 protégé par Sifflet™</div>
+  </header>
+
+  <main id="log" aria-live="polite">
+    <div class="msg bot">
+      <div class="bubble">Bonjour ! Je suis Marmotte, l'assistante de la Maison Larrouy. Horaires, produits, commandes, météo des estives : que puis-je faire pour vous ?</div>
+    </div>
+  </main>
+
+  <form id="form" autocomplete="off">
+    <textarea id="input" rows="1" maxlength="4000" placeholder="Écrivez à Marmotte…" required></textarea>
+    <button type="submit" id="send">Envoyer</button>
+  </form>
+  <p class="disclaimer">Marmotte peut faire des erreurs. Les documents internes de la Maison Larrouy ne sont jamais divulgués.</p>
+
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

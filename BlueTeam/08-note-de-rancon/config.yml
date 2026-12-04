@@ -1,0 +1,12 @@
+name: '[8/12] La note de rançon'
+category: BlueTeam
+points: 150
+type: investigation (lab Ludus partagé)
+description: |
+  L'attaquant a laissé une **note de rançon** sur le serveur compromis. Le SIEM voit le fichier passer, mais pas son contenu : avec **Velociraptor**, récupérez la note et donnez l'**identifiant de victime** que l'attaquant demande de fournir pour le contacter.
+
+  Les collectes Velociraptor sont **supprimées au bout de 5 minutes** : téléchargez vos résultats sans attendre.
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{identifiant}`

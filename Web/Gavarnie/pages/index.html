@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gavarnie</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="join">
+    <h1>Gavarnie</h1>
+    <p class="lead">Tu es au fond du cirque. 1 500 mètres de parois tout autour, et la brèche de Roland là-haut.<br>
+      Les isards y arrivent bien, eux.</p>
+    <form id="join-form">
+      <input id="pseudo" maxlength="16" placeholder="Ton pseudo" autocomplete="off" required>
+      <fieldset>
+        <legend>Ton école (sur ton sac à dos)</legend>
+        <div id="schools" class="schools"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Ta couleur</legend>
+        <div id="colors" class="colors"></div>
+      </fieldset>
+      <button id="go" class="go">Entrer dans le cirque</button>
+    </form>
+    <p id="join-error" class="error"></p>
+    <p id="live" class="live"></p>
+    <p class="help">← → ou Q D pour bouger, Espace / ↑ / Z pour sauter.</p>
+  </div>
+  <div id="hud" hidden>
+    <div class="hud-left"><span id="altitude"></span><span id="zone"></span><span id="small-left" hidden></span><ol id="board" hidden></ol></div>
+    <span id="online"></span>
+    <canvas id="altimeter"></canvas>
+  </div>
+  <div id="toast"></div>
+  <button id="reg-btn" type="button" hidden title="Touche R">📖 Registre du sommet</button>
+  <div id="prompt" hidden><kbd>E</kbd> <span id="prompt-text">Signer le registre du sommet</span></div>
+  <div id="signbar" hidden><span id="signbar-text">Tu signes le registre…</span><div class="track"><div id="signfill"></div></div></div>
+  <div id="persevere" class="modal" hidden>
+    <div class="register">
+      <h2>👑 Bravo !</h2>
+      <p class="sub">Pied de la Brèche · le plus haut point qu'on atteint à la force des mollets</p>
+      <p>Tu as persévéré sans te doper. Des centaines de corniches, les pierres qui cèdent, le verglas, le vent, la brume… et te voilà au pied de la brèche.</p>
+      <p><em>La dernière marche, elle, est bien trop haute pour un simple grimpeur. Les isards, eux, ne se posent pas la question…</em></p>
+      <button id="close-persevere" type="button">Continuer</button>
+    </div>
+  </div>
+  <div id="win" hidden>
+    <div class="register">
+      <h2 id="reg-title">Registre du sommet</h2>
+      <p class="sub" id="reg-sub">Brèche de Roland · 2807 m</p>
+      <p>Tu as signé. Ce qu'on lit sous ton nom :</p>
+      <code id="flag"></code>
+      <h3>Derniers passages</h3>
+      <ol id="register"></ol>
+      <button id="close-win" type="button">Continuer</button>
+    </div>
+  </div>
+  <script type="module" src="/static/game.js"></script>
+</body>
+</html>

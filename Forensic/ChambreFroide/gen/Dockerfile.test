@@ -1,0 +1,13 @@
+# Generator tests (pytest + tshark). Not part of the prod image:
+#   docker build -f gen/Dockerfile.test challenges/Forensic/ChambreFroide      (from the repo root)
+# Same toolbox as the `gen` stage of ../Dockerfile (kept in sync by hand) plus pytest.
+FROM python:3.12-slim
+ENV DEBIAN_FRONTEND=noninteractive
+RUN echo "wireshark-common wireshark-common/install-setuid boolean false" | debconf-set-selections \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends tshark e2fsprogs \
+ && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir "scapy==2.6.*" pytest
+WORKDIR /src
+COPY . /src
+RUN pytest -q gen/

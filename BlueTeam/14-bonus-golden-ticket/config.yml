@@ -1,0 +1,10 @@
+name: '[BONUS] Golden Ticket'
+category: BlueTeam
+points: 150
+type: investigation (lab Ludus partagé)
+description: |
+  L'attaquant a extrait (via **DCSync**) le secret permettant de forger des tickets Kerberos (Golden Ticket). Pour borner tout ce qu'il a fait pendant cette opération, retrouvez la **session Windows** qui l'a menée sur le contrôleur de domaine : son **identifiant de session (Logon ID)**, puis le **port source** de la connexion réseau de l'attaquant qui l'a ouverte.
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{LOGONID_PORT}` — exemple : `pyr-ctf{0x123abc_12345}`

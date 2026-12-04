@@ -1,0 +1,9 @@
+# Organizer-side only: write-up, notes, solver and dev flag never go in the image.
+README.md
+CREATION.md
+flag.txt
+solve/
+dist/
+__pycache__/
+*.pyc
+_local/

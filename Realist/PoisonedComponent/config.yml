@@ -1,0 +1,15 @@
+name: Poisoned Component
+category: Realist
+points: 250
+type: docker (une instance par équipe)
+port: 80
+description: |
+  **Isard Labs** a factorisé sa chaîne de publication dans un **composant CI/CD réutilisable** (`isard/ci-components`), publié sur le catalogue de son GitLab et partagé entre ses projets. Les contributions externes sont les bienvenues.
+
+  Le projet `isard-ui` l'utilise : un *pipeline programmé* publie `@isard/ui` sur le registre npm interne via ce composant, avec un jeton de publication (`NPM_TOKEN`). Ce jeton est le flag.
+
+  Lancez votre instance, inscrivez-vous sur le GitLab, et trouvez un moyen de faire fuiter ce jeton en exploitant la supply-chain de la CI.
+
+  Astuce : tout se fait depuis le navigateur (fork, édition, merge request) et en lisant les logs de pipeline, qui sont publics. Regardez *comment* `isard-ui` référence le composant.
+
+  Format du flag : `pyr-ctf{FLAG}`

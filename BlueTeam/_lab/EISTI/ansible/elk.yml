@@ -1,0 +1,46 @@
+# LOGS and Monitoring using ELK Stack ==========================================================================================
+- name: Install ELK
+  hosts: elk_server
+  become: yes
+  roles:
+    - { role: 'ludus_elastic_container', tags: 'elk' }
+  vars:
+    ludus_elastic_password: "soc_viewer"
+
+- name: Install log agent on windows vms
+  hosts: elk_log
+  roles:
+    - { role: 'ludus_elastic_agent', tags: 'agent' }
+  # Normally NOT run: Ludus installs Elastic on soc02 and the agents from the range config.
+  # For a manual re-run outside Ludus, pass the token from soc02:/opt/elastic_container/enrollment_token.txt
+  # with -e ludus_elastic_enrollment_token=...
+  vars:
+    ludus_elastic_fleet_server: "https://{{ hostvars['soc02']['ansible_host'] }}:8220"
+
+
+# Customization here todo
+# IIS integration
+# Accounts & RBAC
+
+
+
+
+# LOGS and Monitoring ==========================================================================================
+# - name: Install ELK
+#   hosts: soc_server
+#   become: yes
+#   roles:
+#     - { role: 'elk', tags: 'elastic' }
+#   vars:
+#     elastic_password: soc_viewer
+
+# - name: Install winlogbeat service
+#   hosts: splunk_elk_log
+#   roles:
+#     - { role: 'winlogbeat', tags: 'agent' }
+
+# - name: Install filebeat service
+#   hosts: splunk_elk_log
+#   roles:
+#     - { role: 'filebeat', tags: 'agent' }
+

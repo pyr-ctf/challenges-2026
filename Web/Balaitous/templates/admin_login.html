@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Espace recruteur - Bureau des Guides du Balaïtous{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Espace recruteur</h1>
+  <p>Connexion réservée au comité de recrutement.</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form class="form" method="post">
+    <label>Identifiant
+      <input type="text" name="username" required>
+    </label>
+    <label>Mot de passe
+      <input type="password" name="password" required>
+    </label>
+    <div><button type="submit">Connexion</button></div>
+  </form>
+</div>
+{% endblock %}

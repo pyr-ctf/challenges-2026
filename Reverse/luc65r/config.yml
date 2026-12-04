@@ -1,0 +1,12 @@
+name: luc65r
+category: Reverse
+points: 200
+type: static
+description: |
+  Il ne dit pas grand-chose, et jamais pourquoi : il répond `OK`, ou rien du tout.
+
+  Usage : `./hcm <argument>`
+
+  Trouvez l'argument pour lequel `hcm` répond `OK`.
+
+  Format du flag : `pyr-ctf{ARGUMENT}`

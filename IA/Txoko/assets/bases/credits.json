@@ -1,0 +1,802 @@
+[
+ {
+  "file": "001_brown_bear.png",
+  "class": "brown bear",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_female_1.jpg",
+  "title": "File:Eurasian brown bear (Ursus arctos arctos) female 1.jpg"
+ },
+ {
+  "file": "002_ibex.png",
+  "class": "ibex",
+  "author": "J. Ligero Loarte",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Capra_pyrenaica_victoriae,_juvenile_--_2013_--_Laguna_Grande,_Sierra_de_Gredos,_Espa%C3%B1a.jpg",
+  "title": "File:Capra pyrenaica victoriae, juvenile -- 2013 -- Laguna Grande, Sierra de Gredos, España.jpg"
+ },
+ {
+  "file": "003_marmot.png",
+  "class": "marmot",
+  "author": "Photography captured by Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:071_Wild_marmot_at_Grand_Muveran_Nature_Reserve_Photo_by_Giles_Laurent.jpg",
+  "title": "File:071 Wild marmot at Grand Muveran Nature Reserve Photo by Giles Laurent.jpg"
+ },
+ {
+  "file": "004_red_fox.png",
+  "class": "red fox",
+  "author": "Gregory \"Slobirdr\" Smith",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alaska_Red_Fox_(Vulpes_vulpes).jpg",
+  "title": "File:Alaska Red Fox (Vulpes vulpes).jpg"
+ },
+ {
+  "file": "005_timber_wolf.png",
+  "class": "timber wolf",
+  "author": "Gary Kramer",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_a_resting_Canis_lupus_ssp.jpg",
+  "title": "File:Front view of a resting Canis lupus ssp.jpg"
+ },
+ {
+  "file": "006_wild_boar.png",
+  "class": "wild boar",
+  "author": "Richard Bartz, Munich Makro Freak",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Wild_Boar_Habbitat_2.jpg",
+  "title": "File:Wild Boar Habbitat 2.jpg"
+ },
+ {
+  "file": "007_badger.png",
+  "class": "badger",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:European_badger_(Meles_meles_taxus)_Drenthe_2.jpg",
+  "title": "File:European badger (Meles meles taxus) Drenthe 2.jpg"
+ },
+ {
+  "file": "008_otter.png",
+  "class": "otter",
+  "author": "Alexander Leisser",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:European_otter_02.jpg",
+  "title": "File:European otter 02.jpg"
+ },
+ {
+  "file": "009_weasel.png",
+  "class": "weasel",
+  "author": "Keven Law",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mustela_nivalis_-British_Wildlife_Centre-4.jpg",
+  "title": "File:Mustela nivalis -British Wildlife Centre-4.jpg"
+ },
+ {
+  "file": "010_ram.png",
+  "class": "ram",
+  "author": "Keith Weller",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg",
+  "title": "File:Flock of sheep.jpg"
+ },
+ {
+  "file": "011_ox.png",
+  "class": "ox",
+  "author": "Kim Hansen",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg",
+  "title": "File:Cow (Fleckvieh breed) Oeschinensee Slaunger 2009-07-07.jpg"
+ },
+ {
+  "file": "012_sorrel.png",
+  "class": "sorrel",
+  "author": "Fitindia",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wildlife_(Horses_in_France).jpg",
+  "title": "File:Wildlife (Horses in France).jpg"
+ },
+ {
+  "file": "013_vulture.png",
+  "class": "vulture",
+  "author": "Pierre Dalous",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gyps_fulvus_in_flight_-_Spain.jpg",
+  "title": "File:Gyps fulvus in flight - Spain.jpg"
+ },
+ {
+  "file": "014_kite.png",
+  "class": "kite",
+  "author": "Isiwal",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Obernberg_am_Inn_Adlerwarte_Rotmilan-0136.jpg",
+  "title": "File:Obernberg am Inn Adlerwarte Rotmilan-0136.jpg"
+ },
+ {
+  "file": "015_water_ouzel.png",
+  "class": "water ouzel",
+  "author": "Alun Williams333",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cinclus_cinclus_bronwen_y_dwr.jpg",
+  "title": "File:Cinclus cinclus bronwen y dwr.jpg"
+ },
+ {
+  "file": "016_magpie.png",
+  "class": "magpie",
+  "author": "Alexis Lours",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eurasian_magpie_2024_03_03_02.jpg",
+  "title": "File:Eurasian magpie 2024 03 03 02.jpg"
+ },
+ {
+  "file": "017_jay.png",
+  "class": "jay",
+  "author": "Luc Viatour",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Garrulus_glandarius_1_Luc_Viatour.jpg",
+  "title": "File:Garrulus glandarius 1 Luc Viatour.jpg"
+ },
+ {
+  "file": "018_goldfinch.png",
+  "class": "goldfinch",
+  "author": "Pierre Dalous",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carduelis_carduelis_(2012).jpg",
+  "title": "File:Carduelis carduelis (2012).jpg"
+ },
+ {
+  "file": "019_European_fire_salamander.png",
+  "class": "European fire salamander",
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Salamandra_salamandra_MHNT_1.jpg",
+  "title": "File:Salamandra salamandra MHNT 1.jpg"
+ },
+ {
+  "file": "020_hare.png",
+  "class": "hare",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:European_hare_(Lepus_europaeus)_Marken_2.jpg",
+  "title": "File:European hare (Lepus europaeus) Marken 2.jpg"
+ },
+ {
+  "file": "021_black_grouse.png",
+  "class": "black grouse",
+  "author": "Spjutkastare",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Orrtuppen.jpg",
+  "title": "File:Orrtuppen.jpg"
+ },
+ {
+  "file": "022_ptarmigan.png",
+  "class": "ptarmigan",
+  "author": "Daisuke Tashiro",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lagopus_muta_japonica_Mount_Tsubakuro.jpg",
+  "title": "File:Lagopus muta japonica Mount Tsubakuro.jpg"
+ },
+ {
+  "file": "023_lynx.png",
+  "class": "lynx",
+  "author": "This image was produced by me, David Castor (user:dcastor). The pictures I submit to the Wikipedia Project are released ",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Lynx_lynx-4.JPG",
+  "title": "File:Lynx lynx-4.JPG"
+ },
+ {
+  "file": "024_white_stork.png",
+  "class": "white stork",
+  "author": "Carlos Delgado",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_-_01.jpg",
+  "title": "File:Ciconia ciconia - 01.jpg"
+ },
+ {
+  "file": "025_black_stork.png",
+  "class": "black stork",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Black_stork_(Ciconia_nigra)_India.jpg",
+  "title": "File:Black stork (Ciconia nigra) India.jpg"
+ },
+ {
+  "file": "026_admiral.png",
+  "class": "admiral",
+  "author": "Böhringer Friedrich",
+  "license": "CC BY-SA 3.0 at",
+  "page": "https://commons.wikimedia.org/wiki/File:Admiral_auf_einer_Mostbirne_1.JPG",
+  "title": "File:Admiral auf einer Mostbirne 1.JPG"
+ },
+ {
+  "file": "027_ladybug.png",
+  "class": "ladybug",
+  "author": "André Karwath aka Aka",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Coccinella_septempunctata_couple_(aka).jpg",
+  "title": "File:Coccinella septempunctata couple (aka).jpg"
+ },
+ {
+  "file": "028_common_newt.png",
+  "class": "common newt",
+  "author": "Christian Fischer",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Triturus_helveticus(male).jpg",
+  "title": "File:Triturus helveticus(male).jpg"
+ },
+ {
+  "file": "029_tree_frog.png",
+  "class": "tree frog",
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hyla_meridionalis_MHNT_Fronton.jpg",
+  "title": "File:Hyla meridionalis MHNT Fronton.jpg"
+ },
+ {
+  "file": "030_brown_bear.png",
+  "class": "brown bear",
+  "author": "Malene Thyssen",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Brown_bear_(Ursus_arctos_arctos)_running.jpg",
+  "title": "File:Brown bear (Ursus arctos arctos) running.jpg"
+ },
+ {
+  "file": "031_ibex.png",
+  "class": "ibex",
+  "author": "Norberto Esteves",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Iberian_Ibex_Fight.jpg",
+  "title": "File:Iberian Ibex Fight.jpg"
+ },
+ {
+  "file": "032_marmot.png",
+  "class": "marmot",
+  "author": "Cephas",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marmota_monax_UL_19.jpg",
+  "title": "File:Marmota monax UL 19.jpg"
+ },
+ {
+  "file": "033_red_fox.png",
+  "class": "red fox",
+  "author": "Andrey Gulivanov",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_fox_catches_a_vole_-_Tolyatti,_Russia.jpg",
+  "title": "File:Red fox catches a vole - Tolyatti, Russia.jpg"
+ },
+ {
+  "file": "034_timber_wolf.png",
+  "class": "timber wolf",
+  "author": "Clément Bardot",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Loup_gris_(Canis_lupus_).jpg",
+  "title": "File:Loup gris (Canis lupus ).jpg"
+ },
+ {
+  "file": "035_wild_boar.png",
+  "class": "wild boar",
+  "author": "Michael Gäbler",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_young_wild_boar_in_his_environment.jpg",
+  "title": "File:A young wild boar in his environment.jpg"
+ },
+ {
+  "file": "036_badger.png",
+  "class": "badger",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:European_badger_(Meles_meles_taxus)_head_Drenthe.jpg",
+  "title": "File:European badger (Meles meles taxus) head Drenthe.jpg"
+ },
+ {
+  "file": "037_otter.png",
+  "class": "otter",
+  "author": "Alexander Leisser",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:European_otter_01.jpg",
+  "title": "File:European otter 01.jpg"
+ },
+ {
+  "file": "038_weasel.png",
+  "class": "weasel",
+  "author": "Սերգեյ Զալինյան",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mustela-nivalis.jpg",
+  "title": "File:Mustela-nivalis.jpg"
+ },
+ {
+  "file": "039_ram.png",
+  "class": "ram",
+  "author": "User:Diliff",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Swaledale_Sheep,_Lake_District,_England_-_June_2009.jpg",
+  "title": "File:Swaledale Sheep, Lake District, England - June 2009.jpg"
+ },
+ {
+  "file": "040_ox.png",
+  "class": "ox",
+  "author": "Fernando Losada Rodríguez",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bos_taurus.003_-_San_Emiliano_(Leon).jpg",
+  "title": "File:Bos taurus.003 - San Emiliano (Leon).jpg"
+ },
+ {
+  "file": "041_sorrel.png",
+  "class": "sorrel",
+  "author": "Jennife Lawrence",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Chestnut_Horse_-_52929673268.jpg",
+  "title": "File:Chestnut Horse - 52929673268.jpg"
+ },
+ {
+  "file": "042_vulture.png",
+  "class": "vulture",
+  "author": "Thermos",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Vulture_beak_sideview_A.jpg",
+  "title": "File:Vulture beak sideview A.jpg"
+ },
+ {
+  "file": "043_kite.png",
+  "class": "kite",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Milvus_milvus_(portrait).jpg",
+  "title": "File:Milvus milvus (portrait).jpg"
+ },
+ {
+  "file": "044_water_ouzel.png",
+  "class": "water ouzel",
+  "author": "Олексій Карпенко",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%BE%D0%BD%D1%83%D1%80%D0%BE%D0%BA_(Cinclus_cinclus)_%D0%BD%D0%B5%D0%B4%D0%B0%D0%BB%D0%B5%D0%BA%D0%BE_%D0%B2%D1%96%D0%B4_%D0%B3%D0%BD%D1%96%D0%B7%D0%B4%D0%B0.jpg",
+  "title": "File:Пронурок (Cinclus cinclus) недалеко від гнізда.jpg"
+ },
+ {
+  "file": "045_magpie.png",
+  "class": "magpie",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Maghreb_magpie_(Pica_mauritanica).jpg",
+  "title": "File:Maghreb magpie (Pica mauritanica).jpg"
+ },
+ {
+  "file": "046_jay.png",
+  "class": "jay",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cyprus_jay_(Garrulus_glandarius_glaszneri).jpg",
+  "title": "File:Cyprus jay (Garrulus glandarius glaszneri).jpg"
+ },
+ {
+  "file": "047_goldfinch.png",
+  "class": "goldfinch",
+  "author": "Francis C. Franklin",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Carduelis_carduelis_close_up.jpg",
+  "title": "File:Carduelis carduelis close up.jpg"
+ },
+ {
+  "file": "048_European_fire_salamander.png",
+  "class": "European fire salamander",
+  "author": "Petar Milošević",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fire_salamander_(Salamandra_Salamandra).jpg",
+  "title": "File:Fire salamander (Salamandra Salamandra).jpg"
+ },
+ {
+  "file": "049_hare.png",
+  "class": "hare",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:European_hare_(Lepus_europaeus)_Marken_4.jpg",
+  "title": "File:European hare (Lepus europaeus) Marken 4.jpg"
+ },
+ {
+  "file": "050_black_grouse.png",
+  "class": "black grouse",
+  "author": "Vnp at de.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Birkhahn.jpg",
+  "title": "File:Birkhahn.jpg"
+ },
+ {
+  "file": "051_ptarmigan.png",
+  "class": "ptarmigan",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rock_ptarmigan_(Lagopus_muta_islandorum)_female_breeding_Botnsvatn.jpg",
+  "title": "File:Rock ptarmigan (Lagopus muta islandorum) female breeding Botnsvatn.jpg"
+ },
+ {
+  "file": "052_lynx.png",
+  "class": "lynx",
+  "author": "taken by Bernard Landgraf",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lynx_kitten.jpg",
+  "title": "File:Lynx kitten.jpg"
+ },
+ {
+  "file": "053_white_stork.png",
+  "class": "white stork",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:White_stork_(Ciconia_ciconia)_in_flight_with_transmitter.jpg",
+  "title": "File:White stork (Ciconia ciconia) in flight with transmitter.jpg"
+ },
+ {
+  "file": "054_black_stork.png",
+  "class": "black stork",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:072_Black_stork_in_Ranthambore_National_Park_Photo_by_Giles_Laurent.jpg",
+  "title": "File:072 Black stork in Ranthambore National Park Photo by Giles Laurent.jpg"
+ },
+ {
+  "file": "055_admiral.png",
+  "class": "admiral",
+  "author": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_admiral_butterfly_on_purple_coneflower_in_New_York_(11147).jpg",
+  "title": "File:Red admiral butterfly on purple coneflower in New York (11147).jpg"
+ },
+ {
+  "file": "056_ladybug.png",
+  "class": "ladybug",
+  "author": "Stephan Sprinz",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Siebenpunkt-Marienk%C3%A4fer_(Coccinella_septempunctata)_auf_Bl%C3%BCte_im_FFH-Gebiet_%22Viernheimer_Waldheide_und_angrenzende_Fl%C3%A4chen%22.jpg",
+  "title": "File:Siebenpunkt-Marienkäfer (Coccinella septempunctata) auf Blüte im FFH-Gebiet \"Viernheimer Waldheide und angrenzende Flächen\".jpg"
+ },
+ {
+  "file": "057_common_newt.png",
+  "class": "common newt",
+  "author": "Gilles San Martin from Namur, Belgium",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lissotriton_helveticus_(18501796441).jpg",
+  "title": "File:Lissotriton helveticus (18501796441).jpg"
+ },
+ {
+  "file": "058_tree_frog.png",
+  "class": "tree frog",
+  "author": "Bernard DUPONT from FRANCE",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mediterranean_Tree_Frog_(Hyla_meridionalis)_(30844587208).jpg",
+  "title": "File:Mediterranean Tree Frog (Hyla meridionalis) (30844587208).jpg"
+ },
+ {
+  "file": "059_brown_bear.png",
+  "class": "brown bear",
+  "author": "Robert F. Tobler",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kamchatka_Brown_Bear_near_Dvuhyurtochnoe_on_2015-07-23.jpg",
+  "title": "File:Kamchatka Brown Bear near Dvuhyurtochnoe on 2015-07-23.jpg"
+ },
+ {
+  "file": "060_ibex.png",
+  "class": "ibex",
+  "author": "Thomas Holbach",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Capra_pyrenaica_in_Sierra_de_Guadarrama.jpg",
+  "title": "File:Capra pyrenaica in Sierra de Guadarrama.jpg"
+ },
+ {
+  "file": "061_marmot.png",
+  "class": "marmot",
+  "author": "Cephas",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marmota_monax_UL_04.jpg",
+  "title": "File:Marmota monax UL 04.jpg"
+ },
+ {
+  "file": "062_red_fox.png",
+  "class": "red fox",
+  "author": "ClaudiaTen",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog.jpg",
+  "title": "File:Portrait of a red fox in Rautas fjällurskog.jpg"
+ },
+ {
+  "file": "063_timber_wolf.png",
+  "class": "timber wolf",
+  "author": "Christian Mehlführer, User:Chmehl",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:MC_Timberwolf.jpg",
+  "title": "File:MC Timberwolf.jpg"
+ },
+ {
+  "file": "064_wild_boar.png",
+  "class": "wild boar",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wild_boar_(Sus_scrofa_vittatus)_juvenile.jpg",
+  "title": "File:Wild boar (Sus scrofa vittatus) juvenile.jpg"
+ },
+ {
+  "file": "065_badger.png",
+  "class": "badger",
+  "author": "kallerna",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%A4yr%C3%A4_%C3%84ht%C3%A4ri_4.jpg",
+  "title": "File:Mäyrä Ähtäri 4.jpg"
+ },
+ {
+  "file": "066_otter.png",
+  "class": "otter",
+  "author": "Byrdyak",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4%D1%80%D0%B0.jpg",
+  "title": "File:Видра.jpg"
+ },
+ {
+  "file": "067_weasel.png",
+  "class": "weasel",
+  "author": "Михаил Голомысов",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mustela_nivalis_190378205.jpg",
+  "title": "File:Mustela nivalis 190378205.jpg"
+ },
+ {
+  "file": "068_ram.png",
+  "class": "ram",
+  "author": "Richard Bartz",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:01_Ovis_orientalis_aries_portrait.jpg",
+  "title": "File:01 Ovis orientalis aries portrait.jpg"
+ },
+ {
+  "file": "069_vulture.png",
+  "class": "vulture",
+  "author": "Alexis LOURS",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Griffon_vulture_(Gyps_fulvus).jpg",
+  "title": "File:Griffon vulture (Gyps fulvus).jpg"
+ },
+ {
+  "file": "070_water_ouzel.png",
+  "class": "water ouzel",
+  "author": "Luca Casale",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Merlo_acquaiolo_accoppiamento.jpg",
+  "title": "File:Merlo acquaiolo accoppiamento.jpg"
+ },
+ {
+  "file": "071_magpie.png",
+  "class": "magpie",
+  "author": "Alexis Lours",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eurasian_magpie_(Pica_pica).jpg",
+  "title": "File:Eurasian magpie (Pica pica).jpg"
+ },
+ {
+  "file": "072_jay.png",
+  "class": "jay",
+  "author": "Zeynel Cebeci",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Alakarga_-_Eurasian_Jay_-_Garrulus_glandarius_03.jpg",
+  "title": "File:Alakarga - Eurasian Jay - Garrulus glandarius 03.jpg"
+ },
+ {
+  "file": "073_goldfinch.png",
+  "class": "goldfinch",
+  "author": "מינוזיג - MinoZig",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:European_goldfinch_(Carduelis_carduelis),_Israel_01.jpg",
+  "title": "File:European goldfinch (Carduelis carduelis), Israel 01.jpg"
+ },
+ {
+  "file": "074_European_fire_salamander.png",
+  "class": "European fire salamander",
+  "author": "Ermell",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tiefenst%C3%BCrmig_Feuersalamander_-20200314-RM-171544.jpg",
+  "title": "File:Tiefenstürmig Feuersalamander -20200314-RM-171544.jpg"
+ },
+ {
+  "file": "075_ptarmigan.png",
+  "class": "ptarmigan",
+  "author": "Hobbyfotowiki",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rock_ptarmigan_(Lagopus_muta)_1.jpg",
+  "title": "File:Rock ptarmigan (Lagopus muta) 1.jpg"
+ },
+ {
+  "file": "076_lynx.png",
+  "class": "lynx",
+  "author": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lince_ib%C3%A9rico_(Lynx_pardinus),_Almuradiel,_Ciudad_Real,_Espa%C3%B1a,_2021-12-19,_DD_07.jpg",
+  "title": "File:Lince ibérico (Lynx pardinus), Almuradiel, Ciudad Real, España, 2021-12-19, DD 07.jpg"
+ },
+ {
+  "file": "077_white_stork.png",
+  "class": "white stork",
+  "author": "Richard Bartz",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:White_Stork_Wei%C3%9Fstorch_Ciconia_ciconia.jpg",
+  "title": "File:White Stork Weißstorch Ciconia ciconia.jpg"
+ },
+ {
+  "file": "078_black_stork.png",
+  "class": "black stork",
+  "author": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ciconia_nigra_-_Heidelberg.jpg",
+  "title": "File:Ciconia nigra - Heidelberg.jpg"
+ },
+ {
+  "file": "079_admiral.png",
+  "class": "admiral",
+  "author": "Zeynel Cebeci",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Butterfly_Red_Admiral_-_Vanessa_atalanta_01.jpg",
+  "title": "File:Butterfly Red Admiral - Vanessa atalanta 01.jpg"
+ },
+ {
+  "file": "080_ladybug.png",
+  "class": "ladybug",
+  "author": "Zsolt BARNA (Kabóca)",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seven-spot_ladybird_1.jpg",
+  "title": "File:Seven-spot ladybird 1.jpg"
+ },
+ {
+  "file": "081_common_newt.png",
+  "class": "common newt",
+  "author": "Jan Ebr",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lissotriton_helveticus_189482221.jpg",
+  "title": "File:Lissotriton helveticus 189482221.jpg"
+ },
+ {
+  "file": "082_tree_frog.png",
+  "class": "tree frog",
+  "author": "Bernard DUPONT from FRANCE",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mediterranean_Tree_Frog_(Hyla_meridionalis)_(36088733711).jpg",
+  "title": "File:Mediterranean Tree Frog (Hyla meridionalis) (36088733711).jpg"
+ },
+ {
+  "file": "083_brown_bear.png",
+  "class": "brown bear",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eurasian_brown_bear_(Ursus_arctos_arctos)_female_3.jpg",
+  "title": "File:Eurasian brown bear (Ursus arctos arctos) female 3.jpg"
+ },
+ {
+  "file": "084_ibex.png",
+  "class": "ibex",
+  "author": "Tuxyso",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Torcal_Iberiensteinbock_2014.jpg",
+  "title": "File:El Torcal Iberiensteinbock 2014.jpg"
+ },
+ {
+  "file": "085_marmot.png",
+  "class": "marmot",
+  "author": "Pierre5018",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marmotte_(Montr%C3%A9al).jpg",
+  "title": "File:Marmotte (Montréal).jpg"
+ },
+ {
+  "file": "086_red_fox.png",
+  "class": "red fox",
+  "author": "Malene Thyssen",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:R%C3%B8d_r%C3%A6v_(Vulpes_vulpes).jpg",
+  "title": "File:Rød ræv (Vulpes vulpes).jpg"
+ },
+ {
+  "file": "087_timber_wolf.png",
+  "class": "timber wolf",
+  "author": "Photographer: Jim Clark",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Canis_lupus_baileyi_running.jpg",
+  "title": "File:Canis lupus baileyi running.jpg"
+ },
+ {
+  "file": "088_ram.png",
+  "class": "ram",
+  "author": "W.carter",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sheep_lounging_in_the_shade_of_a_tree_at_R%C3%B6e_Castle.jpg",
+  "title": "File:Sheep lounging in the shade of a tree at Röe Castle.jpg"
+ },
+ {
+  "file": "089_vulture.png",
+  "class": "vulture",
+  "author": "H. Zell",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gyps_fulvus_02.jpg",
+  "title": "File:Gyps fulvus 02.jpg"
+ },
+ {
+  "file": "090_water_ouzel.png",
+  "class": "water ouzel",
+  "author": "Thomas Kraft (ThKraft)",
+  "license": "CC BY-SA 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Cinclus_cinclus_R(ThKraft).jpg",
+  "title": "File:Cinclus cinclus R(ThKraft).jpg"
+ },
+ {
+  "file": "091_magpie.png",
+  "class": "magpie",
+  "author": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Urraca_(Pica_pica),_Almuradiel,_Ciudad_Real,_Espa%C3%B1a,_2021-12-19,_DD_12.jpg",
+  "title": "File:Urraca (Pica pica), Almuradiel, Ciudad Real, España, 2021-12-19, DD 12.jpg"
+ },
+ {
+  "file": "092_jay.png",
+  "class": "jay",
+  "author": "Jakub Hałun",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:S%C3%B3jka_na_%C5%81%C4%85kach_Pychowickich_w_Krakowie,_20210421_1206_6369.jpg",
+  "title": "File:Sójka na Łąkach Pychowickich w Krakowie, 20210421 1206 6369.jpg"
+ },
+ {
+  "file": "093_goldfinch.png",
+  "class": "goldfinch",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:European_goldfinch_(Carduelis_carduelis)_male.jpg",
+  "title": "File:European goldfinch (Carduelis carduelis) male.jpg"
+ },
+ {
+  "file": "094_European_fire_salamander.png",
+  "class": "European fire salamander",
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Salamandara_salamandra_MHNT_3.jpg",
+  "title": "File:Salamandara salamandra MHNT 3.jpg"
+ },
+ {
+  "file": "095_lynx.png",
+  "class": "lynx",
+  "author": "Wilfredor",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Carpathian_Lynx.jpg",
+  "title": "File:Portrait of a Carpathian Lynx.jpg"
+ },
+ {
+  "file": "096_white_stork.png",
+  "class": "white stork",
+  "author": "Tuxyso",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fstorch_Walsrode_2014_01.jpg",
+  "title": "File:Weißstorch Walsrode 2014 01.jpg"
+ },
+ {
+  "file": "097_ladybug.png",
+  "class": "ladybug",
+  "author": "Quartl",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Coccinella_septempunctata_qtl1.jpg",
+  "title": "File:Coccinella septempunctata qtl1.jpg"
+ },
+ {
+  "file": "098_common_newt.png",
+  "class": "common newt",
+  "author": "Bernard DUPONT from FRANCE",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Palmate_Newt_(Lissotriton_helveticus)_juvenile_(13538226244).jpg",
+  "title": "File:Palmate Newt (Lissotriton helveticus) juvenile (13538226244).jpg"
+ },
+ {
+  "file": "099_tree_frog.png",
+  "class": "tree frog",
+  "author": "Bernard DUPONT from FRANCE",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mediterranean_Tree_Frog_(Hyla_meridionalis)_(8329020131).jpg",
+  "title": "File:Mediterranean Tree Frog (Hyla meridionalis) (8329020131).jpg"
+ },
+ {
+  "file": "100_tree_frog.png",
+  "class": "tree frog",
+  "author": "Bernard DUPONT from FRANCE",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mediterranean_Tree_Frogs_(Hyla_meridionalis)_amplexus_..._(42802147200).jpg",
+  "title": "File:Mediterranean Tree Frogs (Hyla meridionalis) amplexus ... (42802147200).jpg"
+ }
+]

@@ -1,0 +1,4 @@
+#!/bin/sh
+# gbcheck-session <cookie> : session admin valide ?
+sid=$(echo "$1" | sed -n 's/.*GBSESS=\([0-9a-f]*\).*/\1/p')
+[ -n "$sid" ] && [ -f "/var/lib/givrex/sessions/$sid" ]

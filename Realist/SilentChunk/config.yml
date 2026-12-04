@@ -1,0 +1,10 @@
+name: SilentChunk
+category: Realist
+points: 400
+type: docker (instance partagée)
+description: |
+  Ce serveur semble tourner depuis longtemps, il a pas mal de poussière...
+
+  Le flag est à la racine de l'arbre.
+
+  Format du flag : `pyr-ctf{FLAG}`

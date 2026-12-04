@@ -1,0 +1,29 @@
+---
+
+- name: check if {{ item }} file exists locally
+  stat:
+    path: /tmp/{{ item }}
+  register: app_file
+
+- name: Copy {{ item }} from local file
+  copy:
+    src: "{{ item }}"
+    dest: /tmp/{{ item }}
+    force: no
+  when: not app_file.stat.exists
+  register: app_copy
+
+- name: Install {{ item }} via REST
+  uri:
+    url: "https://127.0.0.1:8089/services/apps/local"
+    method: POST
+    user: "admin"
+    password: "{{ ludus_ar_splunk_password }}"
+    validate_certs: false
+    body: "name=/tmp/{{ item }}&update=true&filename=true"
+    headers:
+      Content-Type: "application/x-www-form-urlencoded"
+    status_code: [ 200, 201 ]
+    timeout: 300
+  ignore_errors: yes
+  notify: restart splunk

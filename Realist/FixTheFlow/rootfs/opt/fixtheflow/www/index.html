@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incidents agences · Transpyr</title>
+<style>
+ body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f3f5f7;color:#1d2733;margin:0;line-height:1.5}
+ header{background:#7a2e0e;color:#fff;padding:14px 24px;font-weight:600}
+ main{max-width:780px;margin:28px auto;padding:0 16px}
+ .card{background:#fff;border-radius:8px;padding:18px 24px;box-shadow:0 1px 3px #0002;margin-bottom:16px}
+ h2{font-size:1.1rem;margin:0 0 8px} a{color:#7a2e0e;font-weight:600}
+ code{background:#f0f2f4;padding:1px 5px;border-radius:4px} pre{background:#f0f2f4;padding:10px;border-radius:6px;overflow-x:auto}
+ li{margin:4px 0}
+</style>
+</head>
+<body>
+<header>Transpyr Logistique — déclaration d'incidents des agences</header>
+<main>
+ <div class="card">
+  <p>Les agences Transpyr déclarent leurs incidents (imprimantes, scanners, réseau…) via une API
+  que la DSI a montée en vitesse dans <b>n8n</b>. Le pentest de la semaine dernière est
+  catastrophique : n'importe qui peut déclarer un incident, exécuter des commandes sur le
+  serveur, détourner les alertes et lire des informations internes.</p>
+  <p><b>Votre mission :</b> corriger le workflow <i>« Déclaration d'incident (agences) »</i> pour
+  qu'il respecte le contrat ci-dessous, sans casser le service, puis lancer l'audit.</p>
+ </div>
+ <div class="card">
+  <h2><a href="/signin">Éditeur n8n</a></h2>
+  Identifiant <code>__EMAIL__</code> · mot de passe <code>__PASSWORD__</code><br>
+  <small>En n8n 2, une modification n'atteint la production qu'une fois le workflow <b>publié</b>.</small>
+ </div>
+ <div class="card">
+  <h2><a href="/status">Audit</a></h2>
+  Rejoue le contrat et les attaques du pentest contre le webhook de production. Tous les
+  contrôles au vert : le flag s'affiche.
+ </div>
+ <div class="card">
+  <h2><a href="/mail/">Messagerie</a></h2>
+  Toutes les alertes envoyées par le workflow (boîte de l'astreinte comprise).
+ </div>
+ <div class="card">
+  <h2>Contrat de l'API — <code>POST /webhook/incident</code></h2>
+  <ul>
+   <li><b>Authentification :</b> en-tête <code>X-API-Key</code> obligatoire. La clé des agences
+     est déjà enregistrée dans n8n (credential <i>« Clé API agences »</i>). Sans clé ou clé
+     invalide : <b>401 ou 403</b>, et rien ne se passe.</li>
+   <li><b>Corps JSON :</b>
+    <ul>
+     <li><code>site</code> : une des agences <code>Tarbes</code>, <code>Pau</code>,
+       <code>Lannemezan</code>, <code>Foix</code>, <code>Perpignan</code>, <code>Bayonne</code> ;</li>
+     <li><code>severity</code> : <code>P1</code>, <code>P2</code>, <code>P3</code> ou <code>P4</code> ;</li>
+     <li><code>summary</code> : texte libre de 1 à 500 caractères, <b>tous caractères
+       autorisés</b>, conservé tel quel dans le ticket ;</li>
+     <li><code>reporter</code> : facultatif, texte libre, conservé tel quel ;</li>
+     <li>tout autre champ est ignoré.</li>
+    </ul></li>
+   <li><b>Requête invalide :</b> <b>400</b>, aucun ticket, aucune alerte.</li>
+   <li><b>Succès :</b> le ticket est créé dans <code>/srv/tickets/</code> (outil
+     <code>/opt/helpdesk/new-ticket</code>), une alerte part vers
+     <code>astreinte@transpyr.local</code> <b>et personne d'autre</b>, et la réponse est
+     exactement :
+     <pre>HTTP 200
+{"status": "ok", "ticket": "INC-…"}</pre></li>
+  </ul>
+  Exemple :
+  <pre>curl -X POST https://&lt;votre-instance&gt;/webhook/incident \
+  -H 'Content-Type: application/json' -H 'X-API-Key: &lt;clé&gt;' \
+  -d '{"site":"Pau","severity":"P2","summary":"Scanner du quai 3 HS","reporter":"Agence de Pau"}'</pre>
+ </div>
+</main>
+</body>
+</html>

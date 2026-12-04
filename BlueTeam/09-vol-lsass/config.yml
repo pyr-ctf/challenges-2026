@@ -1,0 +1,10 @@
+name: '[9/12] Vol de secrets LSASS'
+category: BlueTeam
+points: 150
+type: investigation (lab Ludus partagé)
+description: |
+  Pour voler des identifiants, l'attaquant a vidé la mémoire du processus **LSASS** en abusant d'une **DLL Windows légitime**. Laquelle ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{fichier.ext}`

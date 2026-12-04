@@ -1,0 +1,14 @@
+# Velociraptor
+- name: Install Velociraptor Server
+  hosts: elk_server
+  become: yes
+  roles:
+    - { role: 'ludus_velociraptor_server', tags: 'velociraptor' }
+  vars:
+    velociraptor_admin_user: "admin"
+    velociraptor_admin_password: "{{ (lookup('file', playbook_dir ~ '/../../.env.blueteam_admin') | regex_search('(?m)^VELOCIRAPTOR_ADMIN_PASSWORD=(.*)$', '\\1') | first) }}"
+
+- name: Install Velociraptor Agent on windows vms
+  hosts: elk_log
+  roles:
+    - { role: 'ludus_velociraptor_client', tags: 'agent' }

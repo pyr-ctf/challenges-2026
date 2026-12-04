@@ -1,0 +1,39 @@
+---
+
+# Get the simulation content
+
+- name: Setup simulation directory
+  file:
+    path: "/opt/naust"
+    state: directory
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+    mode: "0755"
+    recurse: yes
+
+- name: Copy simulation directory
+  copy:
+    src: "../../../simulation/"
+    dest: "/opt/naust/simulation/"
+    mode: "0755"
+
+
+# Install necessary tools for the simulation
+# Check return code of the setup script, if not 0, fail the playbook with the output of the script
+- name: Install necessary tools for simulation
+  shell: "/opt/naust/simulation/setup.sh"
+  register: setup_script
+  failed_when: setup_script.rc != 0
+  changed_when: false
+
+# Launch the simulation
+# Check return code of the run script, if not 0, fail the playbook with the output of the script
+# run.sh now waits 1 h then spreads the phases over ~2 h (2026-12-01): async so the SSH
+# session is not held for ~3 h; polled every minute, up to 6 h.
+- name: Run simulation scenario
+  shell: "/opt/naust/simulation/run.sh"
+  register: run_script
+  failed_when: run_script.rc != 0
+  changed_when: false
+  async: 21600
+  poll: 60

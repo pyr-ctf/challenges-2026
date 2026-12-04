@@ -1,0 +1,29 @@
+# In-container front door (the only exposed port, :80). Players only ever see the portal:
+# n8n's own UI/API (editor, /rest, /signin, ...) is NOT routed, only its production form and
+# webhook endpoints, plus Mailpit (the player's mailbox) under /mail/.
+{
+	admin off
+	auto_https off
+	servers {
+		# the edge Caddy sits in front: keep its X-Forwarded-* (proto https, client IP)
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	@n8n path /form/* /webhook/*
+	handle @n8n {
+		reverse_proxy 127.0.0.1:5678
+	}
+	handle /mail* {
+		reverse_proxy 127.0.0.1:8025
+	}
+	handle / {
+		root * /opt/rubberstamp/www
+		rewrite * /index.html
+		file_server
+	}
+	handle {
+		respond "Not found" 404
+	}
+}

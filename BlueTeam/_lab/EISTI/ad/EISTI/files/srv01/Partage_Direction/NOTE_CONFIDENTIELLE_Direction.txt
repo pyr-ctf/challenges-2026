@@ -1,0 +1,11 @@
+NOTE INTERNE - DIFFUSION RESTREINTE (Direction / RH)
+====================================================
+
+Objet : plan de restructuration du service informatique - T1 2027
+
+Ce document contient des informations strictement confidentielles concernant
+le budget previsionnel, les salaires de la direction et le projet de
+reorganisation. Ne pas diffuser en dehors du comite de direction.
+
+Identifiant document : DOC-DIR-2026-0471
+Reference exfiltration (CTF) : pyr-ctf{PLACEHOLDER_exfil_doc_ref}

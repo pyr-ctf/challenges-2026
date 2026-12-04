@@ -1,0 +1,58 @@
+---
+################################################################################
+# Exegol: hacking environment, powerful and yet simple
+
+# Requirements
+- name: Ensure Docker is installed
+  block:
+    - name: Check if Docker is installed
+      ansible.builtin.command: which docker
+      register: docker_installed
+      ignore_errors: true
+      changed_when: false
+
+    - name: Install Docker if not installed
+      ansible.builtin.package:
+        name: docker
+        state: present
+      when: docker_installed.rc != 0
+
+    - name: Ensure Docker service is running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+
+# Installation
+# https://exegol.readthedocs.io/en/latest/getting-started/install.html
+- name: Install exegol
+  community.general.pipx:
+    name: exegol
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+
+# Completion
+# https://exegol.readthedocs.io/en/latest/getting-started/install.html#optional-using-exegol-auto-completion
+- name: Check if exegol completions for fish exists
+  ansible.builtin.stat:
+    path: "{{ ansible_env.HOME }}/.config/fish/completions/exegol.fish"
+  register: completions_exegol
+
+- name: Add shell completions for exegol
+  ansible.builtin.shell: >
+    register-python-argcomplete --no-defaults exegol >> {{ ansible_env.HOME }}/.bashrc
+  register: result
+  failed_when: result.rc != 0
+  changed_when: true
+  when: not completions_exegol.stat.exists
+
+################################################################################
+# Download free image
+- name: Install exegol free image
+  ansible.builtin.shell: >
+    exegol install free
+  register: result
+  failed_when: result.rc != 0
+  changed_when: true
+  when: not completions_exegol.stat.exists

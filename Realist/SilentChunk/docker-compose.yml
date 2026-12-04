@@ -1,0 +1,27 @@
+# One shared Minecraft server for the whole CTF, on the standard port 25565.
+services:
+  silentchunk:
+    build: .
+    ports:
+      - "25565:25565"
+    volumes:
+      # The real flag, at the root of the tree (overrides the image's placeholder).
+      - "./flag.txt:/flag.txt:ro"
+    environment:
+      # A comfortable heap for 30-60 concurrent players.
+      MC_HEAP: "3G"
+    restart: unless-stopped
+    init: true  # reaps the processes players' payloads spawn (/bin/cat, ...)
+    mem_limit: 4g
+    memswap_limit: 4g
+    # A payload that pins the CPU (e.g. a miner dropped through the RCE) can't starve the host.
+    cpus: 1.5
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"

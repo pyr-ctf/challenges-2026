@@ -1,0 +1,5 @@
+# Splunk server & agents setup
+
+- import_playbook: splunk.yml
+
+- import_playbook: elk.yml

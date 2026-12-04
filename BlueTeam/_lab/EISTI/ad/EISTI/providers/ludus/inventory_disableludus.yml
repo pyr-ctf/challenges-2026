@@ -1,0 +1,57 @@
+[windows]
+; Note=ansible_host *MUST* be an IPv4 address or setting things like DNS
+; servers will break.
+; ------------------------------------------------
+; dharma.local
+; ------------------------------------------------
+; dc01 ansible_host=10.RANGENUMBER.120.30 dns_domain=dc01 dict_key=dc01
+; srv01 ansible_host=10.RANGENUMBER.120.31 dns_domain=dc01 dict_key=srv01
+; ------------------------------------------------
+
+[ubuntu]
+; soc01 ansible_host=10.RANGENUMBER.100.20 dict_key=soc01
+; soc02 ansible_host=10.RANGENUMBER.100.21 dict_key=soc02
+
+[kali]
+; attacker ansible_host=10.RANGENUMBER.80.10 dict_key=attacker
+
+[all:vars]
+domain_name=EISTI
+
+force_dns_server=yes
+dns_server=10.RANGENUMBER.120.254
+
+two_adapters=no
+nat_adapter=Ethernet
+domain_adapter=Ethernet
+
+enable_http_proxy=no
+ad_http_proxy=http://x.x.x.x:xxxx
+ad_https_proxy=http://x.x.x.x:xxxx
+
+[windows:vars]
+ansible_user=localuser
+ansible_password=password
+ansible_connection=winrm
+ansible_winrm_server_cert_validation=ignore
+ansible_winrm_operation_timeout_sec=400
+ansible_winrm_read_timeout_sec=500
+
+[ubuntu:vars]
+; from /opt/ludus/ansible/range-management/group_vars/ubuntu.yml
+ansible_connection=ssh
+ansible_user=localuser
+ansible_ssh_pass=password
+ansible_become=true
+ansible_become_method=sudo
+ansible_sudo_pass=password
+ansible_ssh_common_args="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+
+[kali:vars]
+ansible_connection=ssh
+ansible_user=kali
+ansible_ssh_pass=kali
+ansible_become=true
+ansible_become_method=sudo
+ansible_sudo_pass=kali
+ansible_ssh_common_args="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"

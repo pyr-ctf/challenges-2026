@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Créer un compte{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Créer un compte</h1>
+  <p>Votre compte <strong>Randonneur</strong> est gratuit. La réservation en ligne est réservée aux membres Habitués.</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" class="form">
+    <label>Identifiant <input name="username" value="{{ username or '' }}" required autocomplete="username"></label>
+    <label>Mot de passe <input name="password" type="password" required autocomplete="new-password"></label>
+    <button type="submit">Créer mon compte</button>
+  </form>
+  <p class="small">Déjà inscrit ? <a href="{{ url_for('connexion') }}">Connexion</a></p>
+</section>
+{% endblock %}

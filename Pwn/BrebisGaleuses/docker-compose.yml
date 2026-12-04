@@ -1,0 +1,23 @@
+# Un seul bot Discord pour tout le CTF (pas d'instance par équipe), aucun port publié : il
+# n'ouvre que des connexions sortantes vers Discord. Même forme que Misc/Speleologie.
+services:
+  brebis-galeuses:
+    build: .
+    env_file:
+      # Le token du bot vit hors du dossier du challenge, que chaque déploiement resynchronise
+      # avec rsync --delete. Mise en place : voir README.md.
+      # En local : BREBIS_ENV_FILE=.env docker compose up
+      - path: ${BREBIS_ENV_FILE:-/etc/pyrctf/brebis-galeuses.env}
+        required: false
+    environment:
+      DIST_DIR: /challenge/dist
+      # Niveau 2 (Pwn/Estive, sans conteneur à lui) : son dist/, via le montage ci-dessous.
+      ESTIVE_DIST_DIR: /estive/dist
+    volumes:
+      # Tout le dossier plutôt que ./dist : dist/ n'existe pas avant le premier build par
+      # équipe, et Docker le créerait alors en root.
+      - ".:/challenge:ro"
+      # Le dossier d'Estive seulement (pas son dist/, même raison que ci-dessus). Il doit
+      # exister : déployer Pwn/Estive avant ce challenge. (dossier voisin ../Estive par défaut)
+      - "${ESTIVE_HOST_DIR:-../Estive}:/estive:ro"
+    restart: unless-stopped

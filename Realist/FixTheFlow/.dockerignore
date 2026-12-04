@@ -1,0 +1,6 @@
+dist/
+_local/
+solve.py
+*.md
+config.yml
+flag.txt

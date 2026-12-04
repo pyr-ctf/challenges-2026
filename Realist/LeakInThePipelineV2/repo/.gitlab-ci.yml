@@ -1,0 +1,49 @@
+# isard-ui CI
+#
+# - Merge requests (y compris depuis un fork : isard-bot lance leur pipeline dans le
+#   projet principal, cf. CONTRIBUTING.md) : build + bundle-size.
+# - Pipeline programmé sur main : build + publication sur le registre npm interne. NPM_TOKEN
+#   est une variable protégée, donc seulement exposée aux pipelines des branches protégées.
+#
+# La toolchain (~1 min à compiler) est mise en cache, clé = toolchain.lock, pour que les
+# MR et les releases ne la recompilent pas à chaque fois.
+
+stages: [build, check, release]
+
+default:
+  cache:
+    key:
+      files: [toolchain.lock]
+    paths: [.toolchain/]
+
+build:
+  stage: build
+  script:
+    - ./scripts/bootstrap-toolchain.sh
+    - .toolchain/bin/isard-build src dist
+  artifacts:
+    paths: [dist/]
+    expire_in: 1 day
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+
+bundle-size:
+  stage: check
+  script:
+    - .toolchain/bin/isard-size dist
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+publish:
+  stage: release
+  cache:
+    key:
+      files: [toolchain.lock]
+    paths: [.toolchain/]
+    policy: pull
+  script:
+    - ./scripts/bootstrap-toolchain.sh
+    - .toolchain/bin/isard-publish dist
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -1,0 +1,3 @@
+#!/bin/sh
+# givrex-read-units <host> <port> : lit 0x0000 (x2) sur les unites 1 a 6
+echo "$(date -Is) read $1:$2 units=1-6"

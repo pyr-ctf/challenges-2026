@@ -1,0 +1,8 @@
+dist/
+_local/
+solve.py
+*.md
+config.yml
+flag.txt
+test_*.py
+__pycache__/

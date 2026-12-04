@@ -1,0 +1,10 @@
+name: '[2/12] La cible'
+category: BlueTeam
+points: 50
+type: investigation (lab Ludus partagé)
+description: |
+  Un serveur exposé héberge une application web (IIS). Quel est le **hostname** de ce serveur, visible dans les logs ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{HOSTNAME}`

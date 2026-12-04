@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gavarnie</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="join">
+    <h1>Gavarnie</h1>
+    <p class="lead">Tu es au fond du cirque. 1 500 mètres de parois tout autour, et la brèche de Roland là-haut.<br>
+      Les isards y arrivent bien, eux.</p>
+    <form id="join-form">
+      <input id="pseudo" maxlength="16" placeholder="Ton pseudo" autocomplete="off">
+      <fieldset>
+        <legend>Ton école (sur ton sac à dos)</legend>
+        <div id="schools" class="schools"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Ta couleur</legend>
+        <div id="colors" class="colors"></div>
+      </fieldset>
+      <button class="go" disabled>Entrer dans le cirque</button>
+    </form>
+    <p class="error">Lien d'équipe manquant ou invalide : ouvre Gavarnie depuis le challenge sur le CTFd.</p>
+    <p class="help">← → ou Q D pour bouger, Espace / ↑ / Z pour sauter.</p>
+  </div>
+  <script type="module" src="/static/lobby.js"></script>
+</body>
+</html>

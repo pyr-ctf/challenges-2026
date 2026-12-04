@@ -1,0 +1,6 @@
+#!/bin/sh
+# Boucle de collecte : lit les temperatures des vitrines via la passerelle Modbus
+while true; do
+  /usr/local/bin/givrex-read-units 10.20.0.20 502 >> /var/lib/givrex/history.log
+  sleep 30
+done

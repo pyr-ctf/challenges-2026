@@ -1,0 +1,22 @@
+# LOGS and Monitoring using Splunk ==========================================================================================
+- name: Install Splunk
+  hosts: soc_server
+  roles:
+    - { role: 'ludus_ar_splunk', tags: 'splunk' }
+  vars:
+    ludus_ar_splunk_password: soc_viewer
+    
+- name: Install log agent on windows vms
+  hosts: splunk_elk_log
+  roles:
+    - { role: 'ludus_ar_windows', tags: 'agent' }
+  vars:
+    ludus_ar_windows_splunk_ip: "{{ hostvars['soc01']['ansible_host'] }}"
+
+# Splunk accounts will be created here from splunk_users.csv file
+- name: Create Splunk accounts
+  hosts: soc_server
+  roles:
+    - { role: 'ludus_ar_splunk_users', tags: 'splunk_users' }
+  vars:
+    splunk_users_csv_path: "../ad/{{domain_name}}/data/splunk_users.csv"

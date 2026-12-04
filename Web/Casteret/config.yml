@@ -1,0 +1,12 @@
+name: '[2/2] Casteret'
+category: Web
+points: 300
+type: static
+description: |
+  En 1926, Norbert Casteret découvrait sous le cirque de Gavarnie une grotte où la glace ne fond jamais. Son entrée, dit-on, est toute proche de la prairie… mais personne n'y passe.
+
+  Les isards, eux, broutent au bord d'un trou que tout le monde enjambe.
+
+  Même cirque que Gavarnie, mais avec le lien de ce challenge.
+
+  Format du flag : `pyr-ctf{FLAG}`

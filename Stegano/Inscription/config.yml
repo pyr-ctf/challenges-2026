@@ -1,0 +1,11 @@
+name: Inscription
+category: Stegano
+points: 100
+type: docker (une instance par équipe)
+port: 5000
+description: |
+  Tout le monde l'a reçu, presque personne ne l'a vraiment lu : **Tes identifiants - PYR-CTF 2026**.
+
+  Il n'y a rien à voir sur les pages de l'instance : le flag est à un chemin qu'il faut connaître.
+
+  Format du flag : `pyr-ctf{FLAG}`

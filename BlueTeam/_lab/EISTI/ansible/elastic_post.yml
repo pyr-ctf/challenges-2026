@@ -1,0 +1,113 @@
+---
+# Post-install Elastic setup (replaces the manual steps in challenges/BlueTeam/ELASTIC.md).
+# Adds the IIS integration (access/error logs + metrics) to the "Ludus-Agent-Policy" that
+# ludus_elastic_container creates, so srv01's IIS logs land in Elastic. Idempotent.
+# Runs from the controller against Kibana on soc02 (needs the Ludus WireGuard route).
+- name: Elastic post-install (Fleet integrations)
+  hosts: elk_server
+  gather_facts: false
+  become: false   # every task runs on the controller (delegate_to: localhost)
+  vars:
+    kibana_url: "https://{{ ansible_host }}:5601"
+    elastic_user: elastic
+    # = range config; from BlueTeam/_lab/.env.blueteam_admin (see .env.blueteam_admin.example)
+    elastic_password: "{{ ludus_elastic_password | default((lookup('file', playbook_dir ~ '/../../.env.blueteam_admin') | regex_search('(?m)^ELASTIC_ADMIN_PASSWORD=(.*)$', '\\1') | first)) }}"
+    iis_policy_name: iis-eisti
+  module_defaults:
+    ansible.builtin.uri:
+      url_username: "{{ elastic_user }}"
+      url_password: "{{ elastic_password }}"
+      force_basic_auth: true
+      validate_certs: false
+      headers:
+        kbn-xsrf: "true"
+  tasks:
+    - name: Wait for Kibana to be available
+      ansible.builtin.uri:
+        url: "{{ kibana_url }}/api/status"
+      register: kibana_status
+      until: kibana_status.status == 200 and kibana_status.json.status.overall.level == 'available'
+      retries: 30
+      delay: 10
+      delegate_to: localhost
+
+    - name: Find the Ludus agent policy
+      ansible.builtin.uri:
+        url: "{{ kibana_url }}/api/fleet/agent_policies?kuery=ingest-agent-policies.name:%22Ludus-Agent-Policy%22"
+      register: agent_policies
+      delegate_to: localhost
+
+    - name: Fail if the Ludus agent policy is missing
+      ansible.builtin.assert:
+        that: agent_policies.json['items'] | length > 0
+        fail_msg: "Ludus-Agent-Policy not found in Fleet: did ludus_elastic_container finish?"
+
+    - name: Get the latest IIS integration version
+      ansible.builtin.uri:
+        url: "{{ kibana_url }}/api/fleet/epm/packages/iis"
+      register: iis_package
+      delegate_to: localhost
+
+    - name: Look for an existing IIS package policy
+      ansible.builtin.uri:
+        url: "{{ kibana_url }}/api/fleet/package_policies?kuery=ingest-package-policies.name:{{ iis_policy_name }}"
+      register: existing_iis
+      delegate_to: localhost
+
+    - name: Add the IIS integration to Ludus-Agent-Policy
+      ansible.builtin.uri:
+        url: "{{ kibana_url }}/api/fleet/package_policies"
+        method: POST
+        body_format: json
+        body:
+          policy_ids: ["{{ agent_policies.json['items'][0].id }}"]
+          package:
+            name: iis
+            version: "{{ iis_package.json.item.latestVersion | default(iis_package.json.item.version) }}"
+          name: "{{ iis_policy_name }}"
+          namespace: default
+          inputs:
+            iis-logfile:
+              enabled: true
+              streams:
+                iis.access:
+                  enabled: true
+                  vars:
+                    paths: ["C:/inetpub/logs/LogFiles/*/*.log"]
+                    tags: ["iis-access"]
+                    preserve_original_event: false
+                iis.error:
+                  enabled: true
+                  vars:
+                    paths: ["C:/Windows/System32/LogFiles/HTTPERR/*.log"]
+                    tags: ["iis-error"]
+                    preserve_original_event: false
+            iis-iis/metrics:
+              enabled: true
+              vars:
+                period: 10s
+              streams:
+                iis.application_pool:
+                  enabled: true
+                iis.webserver:
+                  enabled: true
+                iis.website:
+                  enabled: true
+        status_code: [200]
+      when: existing_iis.json['items'] | length == 0
+      delegate_to: localhost
+
+    # The Fleet Server runs as an agent in a docker container on soc02 (Red Hat UBI image,
+    # hostname = container id). Its self-monitoring would show players a bogus host in
+    # logs-*/metrics-*, so turn it off; Fleet itself keeps working.
+    - name: Turn off self-monitoring on the Fleet Server policy
+      ansible.builtin.uri:
+        url: "{{ kibana_url }}/api/fleet/agent_policies/fleet-server-policy"
+        method: PUT
+        body_format: json
+        body:
+          name: Fleet-Server-Policy
+          namespace: default
+          monitoring_enabled: []
+        status_code: [200]
+      delegate_to: localhost

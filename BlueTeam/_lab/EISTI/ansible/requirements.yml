@@ -1,0 +1,20 @@
+---
+# Collections for the EISTI provisioning playbooks, installed project-locally into ./collections
+# (gitignored, picked up via collections_path in ansible.cfg):
+#   ansible-galaxy collection install -r requirements.yml -p ./collections
+#
+# ansible.windows / community.windows are pinned to the last 2.x: the GOAD-style roles here
+# still use win_domain, win_domain_controller, win_domain_membership, win_domain_user,
+# win_domain_group(_membership), which 3.x removed (moved to microsoft.ad).
+# TODO: port those tasks to microsoft.ad.* and drop the pins.
+collections:
+  - name: ansible.windows
+    version: "2.8.0"
+  - name: community.windows
+    version: "2.4.0"
+  - name: microsoft.ad
+    version: "1.9.2"
+  - name: community.general
+    version: "11.2.1"
+  - name: chocolatey.chocolatey
+    version: "1.5.3"

@@ -1,0 +1,10 @@
+name: '[7/12] Élévation de privilèges'
+category: BlueTeam
+points: 150
+type: investigation (lab Ludus partagé)
+description: |
+  Depuis le webshell, l'attaquant est passé **SYSTEM** sur le serveur web. Quel **outil** a-t-il utilisé (visible dans les alertes EDR et récupérable sur le disque) ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{outil}`

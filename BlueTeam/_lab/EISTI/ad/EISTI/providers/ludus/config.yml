@@ -1,0 +1,109 @@
+# EISTI BlueTeam range: ONE shared range for all teams during the event.
+# SOC stack: Elastic + Velociraptor (soc02) and Volweb (soc03). Wazuh and TheHive are out.
+# SOC tools and agents are installed by Ludus itself from this file (roles installed per user
+# by BlueTeam/_lab/ludus_requirements.sh); the AD/IIS/scenario setup runs afterwards
+# from EISTI/ansible via deploy.sh -> scripts/provisionning.sh.
+# About 74 GB RAM incl. the router.
+ludus:
+  - vm_name: "{{ range_id }}-soc02"
+    hostname: "{{ range_id }}-soc02"
+    template: ubuntu-22.04-x64-server-template
+    vlan: 100
+    ip_last_octet: 22
+    ram_gb: 32
+    cpus: 8
+    linux: true
+    roles:
+      - badsectorlabs.ludus_elastic_container
+      - ludus_velociraptor_server
+    role_vars:
+      # Double-underscore placeholders are filled by deploy.sh from _lab/.env.blueteam_admin
+      # (copy .env.blueteam_admin.example).
+      ludus_elastic_password: "__ELASTIC_ADMIN_PASSWORD__"
+      velociraptor_admin_user: "admin"
+      velociraptor_admin_password: "__VELOCIRAPTOR_ADMIN_PASSWORD__"
+
+  - vm_name: "{{ range_id }}-soc03"
+    hostname: "{{ range_id }}-soc03"
+    template: ubuntu-22.04-x64-server-template
+    vlan: 100
+    ip_last_octet: 23
+    ram_gb: 16
+    cpus: 4
+    linux: true
+    roles:
+      - Kyrd0x.ludus_volweb
+    role_vars:
+      volweb_admin_password: "__VOLWEB_ADMIN_PASSWORD__"
+      volweb_user_password: "__VOLWEB_USER_PASSWORD__"
+      volweb_django_secret: "__VOLWEB_DJANGO_SECRET__"
+      volweb_postgres_password: "__VOLWEB_POSTGRES_PASSWORD__"
+
+  - vm_name: "{{ range_id }}-dc01"
+    hostname: "{{ range_id }}-dc01"
+    template: win2022-server-x64-template
+    vlan: 120
+    ip_last_octet: 30
+    ram_gb: 8
+    cpus: 4
+    windows:
+      sysprep: true
+    roles:
+      - name: ludus_velociraptor_client
+        depends_on:
+          - vm_name: "{{ range_id }}-soc02"
+            role: ludus_velociraptor_server
+      - name: badsectorlabs.ludus_elastic_agent
+        depends_on:
+          - vm_name: "{{ range_id }}-soc02"
+            role: badsectorlabs.ludus_elastic_container
+
+  # srv01 is the compromised host whose RAM dump goes to Volweb: 8 GB keeps the dump small.
+  - vm_name: "{{ range_id }}-srv01"
+    hostname: "{{ range_id }}-srv01"
+    template: win2022-server-x64-template
+    vlan: 120
+    ip_last_octet: 31
+    ram_gb: 8
+    cpus: 4
+    windows:
+      sysprep: true
+    dns_rewrites:
+      - pronote.eisti.pyr
+    roles:
+      - name: ludus_velociraptor_client
+        depends_on:
+          - vm_name: "{{ range_id }}-soc02"
+            role: ludus_velociraptor_server
+      - name: badsectorlabs.ludus_elastic_agent
+        depends_on:
+          - vm_name: "{{ range_id }}-soc02"
+            role: badsectorlabs.ludus_elastic_container
+
+  # Attacker: runs EISTI/simulation (run.sh expects 10.<range>.80.10).
+  - vm_name: "{{ range_id }}-kali"
+    hostname: "{{ range_id }}-kali"
+    template: kali-x64-desktop-template
+    vlan: 80
+    ip_last_octet: 10
+    ram_gb: 8
+    cpus: 4
+    linux: true
+
+# Router pinned to Debian 12: Ludus 2.3.10's default Debian 13 router loses DNS after its
+# static-IP step (dns-nameservers in /etc/network/interfaces without resolvconf), so its
+# apt install fails. Debian 11 is past EOL (mirrors may move to archive.debian.org).
+router:
+  vm_name: "{{ range_id }}-router-debian12-x64"
+  hostname: "{{ range_id }}-router"
+  template: debian-12-x64-server-template
+  ram_gb: 2
+  cpus: 2
+
+network:
+  inter_vlan_default: ACCEPT
+  external_default: ACCEPT
+
+defaults:
+  timezone: Europe/Paris
+  enable_dynamic_wallpaper: false

@@ -1,0 +1,6 @@
+---
+
+- name: Install IIS on required machines
+  hosts: iis
+  roles:
+    - { role: 'iis', tags: 'iis' }

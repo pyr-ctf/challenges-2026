@@ -1,0 +1,133 @@
+{
+    "lab": {
+        "hosts": {
+            "dc01": {
+                "hostname": "SINGLEDC",
+                "type": "dc",
+                "local_admin_password": "REDqC8aQTYhd78A",
+                "domain": "EISTI.PYR",
+                "path": "DC=EISTI,DC=PYR",
+                "local_groups": {
+                    "Administrators": []
+                },
+                "scripts": ["maq.ps1"],
+                "vulns": [
+                    "disable_firewall",
+                    "directory",
+                    "files"
+                ],
+                "vulns_vars": {
+                    "directory": {},
+                    "files": {
+                        "flag3": {
+                            "src": "dc01/flag3.txt",
+                            "dest": "C:\\Flag\\flag.txt"
+                        },
+                        "admin_task": {
+                            "src": "dc01/admin_task.ps1",
+                            "dest": "C:\\Windows\\Temp\\admin_task.ps1"
+                        }
+                    }
+                }
+            },
+            "srv01": {
+                "hostname": "FILESERVER",
+                "type": "server",
+                "local_admin_password": "AZIE9768oiahze%%!",
+                "domain": "EISTI.PYR",
+                "path": "DC=EISTI,DC=PYR",
+                "use_laps": false,
+                "local_groups": {
+                    "Administrators": []
+                },
+                "scripts": [],
+                "vulns": [
+                    "disable_firewall",
+                    "directory",
+                    "files",
+                    "shares",
+                    "permissions",
+                    "openshares"
+                ],
+                "vulns_vars": {
+                    "directory": {
+                        "OUTILS_IT": "C:\\OUTILS_IT"
+                    },
+                    "files": {
+                        "flag1": {
+                            "src": "srv01/flag1.txt",
+                            "dest": "C:\\OUTILS_IT\\flag.txt"
+                        },
+                        "flag2": {
+                            "src": "srv01/flag2.txt",
+                            "dest": "C:\\Flag\\flag.txt"
+                        }
+                    },
+                    "shares": {
+                        "OUTILS_IT": {
+                            "path": "C:\\OUTILS_IT",
+                            "list": "yes",
+                            "full": "EISTI\\christophe",
+                            "change": "EISTI\\christophe",
+                            "read": "EISTI\\guest"
+                        }
+                    },
+                    "permissions": {
+                        "OUTILS_IT": {
+                            "path": "C:\\OUTILS_IT",
+                            "user": "EISTI\\christophe",
+                            "rights": "FullControl,Read,Write"
+                        }
+                    }
+                }
+            }
+        },
+        "domains": {
+            "EISTI.PYR": {
+                "dc": "dc01",
+                "domain_password": "REDqC8aQTYhd78A",
+                "netbios_name": "EISTI",
+                "organisation_units": {},
+                "groups": {},
+                "gmsa": {},
+                "acls": {
+                    "GenericAll_Guest_FileShare": {
+                        "for": "Guest",
+                        "to": "OUTILS_IT",
+                        "right": "GenericAll",
+                        "inheritance": "None"
+                    }
+                },
+                "users": {
+                    "christophe": {
+                        "firstname": "Christophe",
+                        "surname": "Dauphin",
+                        "password": "intercecyteg1604892008",
+                        "city": "Pau",
+                        "description": "Nage dans son bureau",
+                        "groups": ["Domain Admins"],
+                        "path": "CN=Users,DC=EISTI,DC=PYR"
+                    },
+                    "elisabeth": {
+                        "firstname": "Elisabeth",
+                        "surname": "Ranisavljevic",
+                        "password": "32afjm8q#%5r4u4h!9**3s4b@768kngn",
+                        "city": "Pau",
+                        "description": "Prof d'or",
+                        "groups": [],
+                        "path": "CN=Users,DC=EISTI,DC=PYR"
+                    },
+                    "peio": {
+                        "firstname": "Peio",
+                        "surname": "Loubiere",
+                        "password": "not_admin_but_@dM1n!",
+                        "city": "Pau",
+                        "description": "Mange son PC quand il le peut",
+                        "groups": [],
+                        "path": "CN=Users,DC=EISTI,DC=PYR"
+                    }
+                }
+            }
+        }
+    }
+}

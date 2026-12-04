@@ -1,0 +1,6 @@
+---
+
+- import_tasks: sysmon.yml
+- import_tasks: windows-enable-4688-cmd-line-audit.yml
+- import_tasks: windows-enable-ps-logging.yml
+- import_tasks: windows-logging-registry.yml

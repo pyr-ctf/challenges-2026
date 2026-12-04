@@ -1,0 +1,15 @@
+name: Chambre Froide
+category: Forensic
+points: 300
+type: docker (une instance par équipe)
+port: 8000
+description: |
+  Dans la nuit du 11 au 12 octobre, toutes les vitrines réfrigérées de la supérette **Sup'Altitude** de la station de Peyrelance ont grimpé à +40 °C. Le superviseur frigorifique Givrex Boréal du magasin a visiblement reçu de la visite.
+
+  L'équipe réseau du magasin avait un port miroir et le disque du superviseur a été copié : la capture et l'image disque sont téléchargeables sur la page d'accueil de votre instance.
+
+  L'attaquant a laissé sa signature dans les vitrines. Retrouvez-la.
+
+  Lancez votre instance pour récupérer les pièces du dossier.
+
+  Format du flag : `pyr-ctf{FLAG}`

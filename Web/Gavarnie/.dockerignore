@@ -1,0 +1,4 @@
+dist
+flag.txt
+*.md
+__pycache__

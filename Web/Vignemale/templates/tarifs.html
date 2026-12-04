@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Tarifs{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Tarifs 2027</h1>
+  <p>Les membres <strong>Habitués</strong> de la Cordée Pyrénéenne bénéficient du tarif adhérent et de la réservation en ligne. Les autres randonneurs paient le tarif public et réservent par téléphone, dans la limite des places restantes.</p>
+
+  <h2>Nuitée</h2>
+  <table class="tarifs">
+    <tr><th>Prestation</th><th>Habitué</th><th>Public</th></tr>
+    <tr><td>Nuitée adulte</td><td>17,00 €</td><td>24,50 €</td></tr>
+    <tr><td>Nuitée enfant (moins de 12 ans)</td><td>9,00 €</td><td>12,50 €</td></tr>
+    <tr><td>Nuitée hors gardiennage (local d'hiver)</td><td>8,00 €</td><td>11,00 €</td></tr>
+  </table>
+
+  <h2>Repas</h2>
+  <table class="tarifs">
+    <tr><th>Prestation</th><th>Habitué</th><th>Public</th></tr>
+    <tr><td>Demi-pension (nuitée, dîner, petit-déjeuner)</td><td>52,00 €</td><td>61,00 €</td></tr>
+    <tr><td>Dîner</td><td>23,00 €</td><td>25,00 €</td></tr>
+    <tr><td>Petit-déjeuner</td><td>9,50 €</td><td>10,50 €</td></tr>
+    <tr><td>Pique-nique</td><td>12,00 €</td><td>13,00 €</td></tr>
+  </table>
+
+  <h2>Conditions d'annulation</h2>
+  <p>Annulation gratuite jusqu'à 7 jours avant l'arrivée. Au-delà, des arrhes de 10 € par personne et par nuit sont retenues, sauf en cas de mauvaises conditions météo constatées par le gardien.</p>
+  <p class="notice">Les adhésions Habitué sont closes pour la saison 2027. <a href="{{ url_for('abonnement') }}">Pourquoi ?</a></p>
+</section>
+{% endblock %}

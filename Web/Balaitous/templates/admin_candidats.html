@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Candidatures - Espace recruteur{% endblock %}
+{% block content %}
+<h1>Liste des candidatures</h1>
+<p>{{ candidates|length }} candidature(s) enregistrée(s).</p>
+
+<table class="candidats">
+  <thead>
+    <tr>
+      <th class="pos-cell">Position</th>
+      <th>Nom</th>
+      <th>Identifiant</th>
+      <th>CV</th>
+      <th>Date</th>
+      <th class="actions">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in candidates %}
+    <tr>
+      <td class="pos-cell">{{ c.position }}</td>
+      <td>{{ c.full_name }}</td>
+      <td>{{ c.username }}</td>
+      <td>
+        {% if c.cv_filename %}
+        <a href="{{ url_for('view_cv', filename=c.cv_filename) }}">Voir</a>
+        {% else %}
+        <a href="https://www.pyr-ctf.fr/ftp/flag.mp4" target="_blank" rel="noopener">Voir</a>
+        {% endif %}
+      </td>
+      <td>{{ c.created_at or '-' }}</td>
+      <td class="actions">
+        <form method="post" action="{{ url_for('admin_edit', cid=c.id) }}" style="display:inline-flex;gap:4px;align-items:center;">
+          <input type="number" name="position" value="{{ c.position }}" min="1" style="width:60px;padding:4px;">
+          <button type="submit">Modifier</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="add-form">
+  <h3>Ajouter un candidat</h3>
+  <form method="post" action="{{ url_for('admin_add') }}">
+    <div class="row">
+      <label>Identifiant
+        <input type="text" name="username" required>
+      </label>
+      <label>Nom complet
+        <input type="text" name="full_name" required>
+      </label>
+      <label class="small">Position
+        <input type="number" name="position" value="1" min="1" required>
+      </label>
+      <div><button type="submit">Ajouter</button></div>
+    </div>
+  </form>
+</div>
+
+<p style="margin-top: 20px;"><a href="{{ url_for('admin_login_page') }}">Déconnexion admin</a></p>
+{% endblock %}

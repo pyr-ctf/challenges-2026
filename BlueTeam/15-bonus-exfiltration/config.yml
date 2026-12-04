@@ -1,0 +1,12 @@
+name: '[BONUS] Exfiltration'
+category: BlueTeam
+points: 200
+type: investigation (lab Ludus partagé)
+description: |
+  L'attaquant a exfiltré des documents du partage de la **Direction**. Il n'a pas tout pris : avant de les sortir, il a regroupé sur le serveur ceux qui l'intéressaient dans une **archive**, qu'il a ensuite récupérée puis effacée.
+
+  Combien de fichiers de chaque **type** (extension) a-t-il emportés, et quel était le **nom de l'archive** ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{<nombre><extension>_..._<archive>}`, extensions **par ordre alphabétique**, archive **à la fin** — exemple : `pyr-ctf{1doc_4jpg_2txt_sauvegarde.rar}`

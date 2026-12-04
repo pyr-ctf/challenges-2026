@@ -1,0 +1,33 @@
+<input type="file" id="fileInput">
+<button onclick="uploadFile()">Upload</button>
+
+<p id="status"></p>
+
+<script>
+function uploadFile() {
+  const file = document.getElementById("fileInput").files[0];
+  const status = document.getElementById("status");
+
+  if (!file) {
+    status.textContent = "Aucun fichier";
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  status.textContent = "Upload...";
+
+  fetch("/televersement.ashx", {
+    method: "POST",
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    status.textContent = "OK : " + data.file;
+  })
+  .catch(() => {
+    status.textContent = "Erreur upload";
+  });
+}
+</script>

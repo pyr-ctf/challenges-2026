@@ -1,0 +1,16 @@
+# CI of the ci-components project itself (not the component it ships).
+#
+# A light check so contributions can be validated. isard-bot runs the pipeline of merge
+# requests opened from forks in THIS (parent) project, then auto-merges them once this
+# pipeline succeeds (see CONTRIBUTING.md).
+stages: [test]
+
+validate-templates:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+  script:
+    - echo "[ci-components] checking templates/ ..."
+    - test -f templates/release-npm.yml
+    - echo "[ci-components] templates present, OK"

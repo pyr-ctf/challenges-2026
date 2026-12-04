@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Connexion - Bureau des Guides du Balaïtous{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Connexion</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form class="form" method="post">
+    <label>Identifiant
+      <input type="text" name="username" value="{{ username|default('') }}" required>
+    </label>
+    <label>Mot de passe
+      <input type="password" name="password" required>
+    </label>
+    <div><button type="submit">Se connecter</button></div>
+  </form>
+  <p class="small">Pas encore inscrit ? <a href="{{ url_for('inscription') }}">Créer un compte</a></p>
+</div>
+{% endblock %}

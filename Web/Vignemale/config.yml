@@ -1,0 +1,13 @@
+name: Vignemale
+category: Web
+points: 150
+type: docker (une instance par équipe)
+port: 5000
+description: |
+  Perché à 2651 m, le **Refuge du Vignemale** affiche complet tout l'été : ses 58 couchages sont réservés aux membres **Habitués** de la Cordée Pyrénéenne, et les adhésions sont closes pour la saison.
+
+  Vous venez de créer votre compte de simple randonneur... Décrochez quand même votre nuitée au refuge.
+
+  Lancez votre instance pour accéder au site du refuge.
+
+  Format du flag : `pyr-ctf{FLAG}`

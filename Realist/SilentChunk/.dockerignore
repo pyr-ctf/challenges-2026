@@ -1,0 +1,12 @@
+# Organizer-side only: never in the challenge image (the flag gets in via the compose
+# bind mount or --build-arg FLAG, see the Dockerfile).
+README.md
+CREATION.md
+flag.txt
+solve/
+docker-compose.yml
+# Old vendored JDK (gitignored, replaced by the eclipse-temurin base image) and the
+# author's Amulet source schematic: not needed by the server.
+minecraft/java-1.8.0-openjdk.tar.xz
+minecraft/map.schematic
+minecraft/world/session.lock

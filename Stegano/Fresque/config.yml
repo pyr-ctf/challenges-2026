@@ -1,0 +1,8 @@
+name: Fresque
+category: Stegano
+points: 150
+type: static
+description: |
+  Une petite fresque en pixel-art. Les gros pixels, c'est pour vous faciliter la vie.
+
+  Format du flag : `pyr-ctf{FLAG}`

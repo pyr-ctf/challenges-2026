@@ -1,0 +1,10 @@
+name: '[BONUS] L''outil de reconnaissance'
+category: BlueTeam
+points: 50
+type: investigation (lab Ludus partagé)
+description: |
+  Question bonus, facultative. Pour énumérer le site web, l'attaquant a utilisé un **outil de fuzzing** qui a généré la grande majorité des requêtes de la reconnaissance. Quel est le **nom de cet outil** (son nom court, en ligne de commande) ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{outil}`

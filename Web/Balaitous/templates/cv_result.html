@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}CV - Bureau des Guides du Balaïtous{% endblock %}
+{% block content %}
+<h1>Contenu du CV</h1>
+
+<div class="card">
+  {% if output %}
+  <div class="terminal">{{ output }}</div>
+  {% endif %}
+  {% if error %}
+  <div class="terminal"><span class="stderr">{{ error }}</span></div>
+  {% endif %}
+  {% if not output and not error %}
+  <p>Aucun contenu à afficher.</p>
+  {% endif %}
+</div>
+
+<p><a href="{{ url_for('profil') }}">&larr; Retour au profil</a></p>
+{% endblock %}

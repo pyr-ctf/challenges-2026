@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Mettre à jour mon CV - Bureau des Guides du Balaïtous{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Mettre à jour mon CV</h1>
+  <p>CV actuel : <strong>{{ candidate.cv_filename }}</strong></p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form class="form" method="post" enctype="multipart/form-data">
+    <label>Nouveau CV (PDF uniquement)
+      <input type="file" name="cv" accept=".pdf" required>
+    </label>
+    <div><button type="submit">Envoyer</button></div>
+  </form>
+  <p class="small"><a href="{{ url_for('profil') }}">&larr; Retour au profil</a></p>
+</div>
+{% endblock %}

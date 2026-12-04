@@ -1,0 +1,15 @@
+name: Leak In The Pipeline 2
+category: Realist
+points: 300
+type: docker (une instance par équipe)
+port: 80
+description: |
+  **Isard Labs** héberge sa bibliothèque de composants `isard-ui` sur son GitLab, et accepte les contributions externes.
+
+  Un *pipeline programmé* publie `@isard/ui` sur le registre npm interne avec un jeton de publication (`NPM_TOKEN`). Ce jeton est le flag.
+
+  Lancez votre instance, inscrivez-vous sur le GitLab, et trouvez un moyen de faire fuiter ce jeton en exploitant la CI du projet.
+
+  Format du flag : `pyr-ctf{FLAG}`
+
+  /!\ L'instance met environ 10 minutes à démarrer /!\

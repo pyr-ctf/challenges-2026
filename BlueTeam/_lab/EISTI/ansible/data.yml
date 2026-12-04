@@ -1,0 +1,25 @@
+---
+- name: "Read data files"
+  hosts: all:!elk
+  # Pure controller-side set_fact: never contact the hosts. A play-level var is needed because
+  # the inventory's ansible_connection (ssh/winrm) overrides the `connection:` keyword.
+  connection: local
+  gather_facts: false
+  vars:
+    ansible_connection: local
+  vars_files:
+    - "{{data_path}}/config.json"
+  tasks:
+    - name: save the Json data to a Variable as a Fact
+      set_fact:
+        lab: "{{lab}}"
+        cacheable: yes
+
+# - name: Read data files
+#   hosts: all:!elk
+#   connection: local
+#   tasks:
+#     - name: Load config JSON
+#       set_fact:
+#         lab: "{{ lookup('file', data_path ~ '/config.json') | from_json }}"
+#         cacheable: yes

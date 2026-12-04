@@ -1,0 +1,27 @@
+# In-container front door (the only exposed port, :80): the landing page on "/", the audit
+# under /status, Mailpit under /mail/, and everything else to n8n (editor, REST, push, webhooks).
+{
+	admin off
+	auto_https off
+	servers {
+		# the edge Caddy sits in front: keep its X-Forwarded-* (proto https, client IP)
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	handle / {
+		root * /run/www
+		rewrite * /index.html
+		file_server
+	}
+	handle /status* {
+		reverse_proxy 127.0.0.1:9000
+	}
+	handle /mail* {
+		reverse_proxy 127.0.0.1:8025
+	}
+	handle {
+		reverse_proxy 127.0.0.1:5678
+	}
+}

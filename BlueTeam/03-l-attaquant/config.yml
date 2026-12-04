@@ -1,0 +1,10 @@
+name: '[3/12] L''attaquant'
+category: BlueTeam
+points: 50
+type: investigation (lab Ludus partagé)
+description: |
+  L'attaque a débuté par une reconnaissance web très bruyante (des centaines de requêtes en rafale). Depuis quelle **adresse IP source** l'attaquant a-t-il scanné le serveur web ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{1.2.3.4}`

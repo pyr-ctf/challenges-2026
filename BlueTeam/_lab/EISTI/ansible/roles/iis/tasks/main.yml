@@ -1,0 +1,142 @@
+---
+
+- name: Enable update service
+  ansible.windows.win_service:
+    name: Windows Update
+    state: started
+    start_mode: auto
+
+- name: Install IIS Management Features
+  win_feature:
+    name: Web-Mgmt-Tools, 
+          Web-Mgmt-Console, 
+          Web-Scripting-Tools, 
+          Web-Mgmt-Service
+    state: present
+
+- name: Add SYSTEM allow rights to machine keys (required for installation of IIS 6 components)
+  win_acl:
+    path: C:\ProgramData\Microsoft\Crypto\RSA\MachineKeys\
+    user: SYSTEM
+    rights: FullControl
+    type: allow
+    state: present
+    inherit: ContainerInherit, ObjectInherit
+    propagation: 'InheritOnly'
+
+- name: Install IIS 6 Compatibility Features 
+  win_feature:
+    name: Web-Mgmt-Compat,
+          Web-Metabase,
+          Web-Lgcy-Mgmt-Console,
+          Web-Lgcy-Scripting,
+          Web-WMI
+    state: present
+
+- name: Install IIS Web-Server with sub features and management tools
+  win_feature:
+    name: Web-Server
+    state: present
+    include_sub_features: yes
+    include_management_tools: yes
+  register: win_feature
+
+- name: Create inetpub directory
+  win_file:
+    path: C:\\inetpub
+    state: directory
+
+- name: Create wwwroot directory
+  win_file:
+    path: C:\\inetpub\\wwwroot
+    state: directory
+
+- name: Create uploads directory
+  win_file:
+    path: C:\\inetpub\\wwwroot\\uploads
+    state: directory
+
+- name: Copy website content 
+  win_copy:
+    src: files/website/
+    dest: "C:\\inetpub\\wwwroot"
+
+# Exposed "dev leftovers" the attacker's recon hits (scenario Q4). Written from Ansible rather
+# than shipped under files/website/: git refuses to track any path containing a `.git`
+# component, so files/website/.git/config.txt never made it into a fresh clone.
+# Only .git/config.txt holds credentials; the others answer 200 with an empty or tiny body
+# (BytesSent is logged, see configure_iis_logging.ps1) so the haystack has realistic misses.
+- name: Create the exposed .git directory
+  win_file:
+    path: C:\\inetpub\\wwwroot\\.git
+    state: directory
+
+- name: Stage the exposed dev leftovers
+  win_copy:
+    dest: "{{ item.dest }}"
+    content: "{{ item.content }}"
+  loop:
+    - dest: C:\inetpub\wwwroot\.git\config.txt
+      content: |
+        [general]
+        user="iis_user"
+        password="2is_1S_secure?FOR_SURE!"
+
+        # maybe this should be move to a .env ...
+    - dest: C:\inetpub\wwwroot\.git\HEAD
+      content: "ref: refs/heads/main\n"
+    - dest: C:\inetpub\wwwroot\.env
+      content: ""
+    - dest: C:\inetpub\wwwroot\.env.prod
+      content: "# TODO\n"
+    - dest: C:\inetpub\wwwroot\.env.dev
+      content: "APP_ENV=dev\nDEBUG=false\n"
+  loop_control:
+    label: "{{ item.dest }}"
+
+# Scenario Q4/Q5: the upload endpoint is the only authenticated page (IIS Basic auth against
+# the domain), which is what the leaked iis_user credentials are for. The handler itself still
+# runs as the app pool identity (no impersonation), so the webshell keeps SeImpersonate and the
+# potato -> SYSTEM path is unchanged. Evidence: cs-username=iis_user on the POST in the IIS log
+# (user.name in Kibana) and a 4624 logon type 8 (NetworkCleartext) on FILESERVER.
+- name: Require Basic authentication on televersement.ashx
+  ansible.windows.win_powershell:
+    script: |
+      Import-Module WebAdministration
+      $loc = 'Default Web Site/televersement.ashx'
+      $auth = '/system.webServer/security/authentication'
+      $before = @(
+        (Get-WebConfigurationProperty -PSPath 'IIS:\' -Location $loc -Filter "$auth/anonymousAuthentication" -Name enabled).Value,
+        (Get-WebConfigurationProperty -PSPath 'IIS:\' -Location $loc -Filter "$auth/basicAuthentication" -Name enabled).Value,
+        (Get-WebConfigurationProperty -PSPath 'IIS:\' -Location $loc -Filter "$auth/basicAuthentication" -Name defaultLogonDomain).Value
+      )
+      if ($before[0] -or -not $before[1] -or $before[2] -ne 'EISTI') {
+        Set-WebConfigurationProperty -PSPath 'IIS:\' -Location $loc -Filter "$auth/anonymousAuthentication" -Name enabled -Value $false
+        Set-WebConfigurationProperty -PSPath 'IIS:\' -Location $loc -Filter "$auth/basicAuthentication" -Name enabled -Value $true
+        Set-WebConfigurationProperty -PSPath 'IIS:\' -Location $loc -Filter "$auth/basicAuthentication" -Name defaultLogonDomain -Value 'EISTI'
+        Set-WebConfigurationProperty -PSPath 'IIS:\' -Location $loc -Filter "$auth/basicAuthentication" -Name realm -Value 'Pronote - Espace enseignants'
+        $Ansible.Changed = $true
+      } else {
+        $Ansible.Changed = $false
+      }
+
+- name: Give IIS write permissions on uploads folder
+  win_acl:
+    path: C:\inetpub\wwwroot\uploads
+    user: IIS_IUSRS
+    rights: Modify
+    type: allow
+    state: present
+    inherit: ContainerInherit, ObjectInherit
+
+- name: Reboot if installing Web-Server feature requires it
+  ansible.windows.win_reboot:
+  when: win_feature.reboot_required
+
+# win_powershell's `script:` is the script *text*, not a path: the old
+# `script: configure_iis_logging.ps1` just evaluated that bare word and never ran the file
+# (sc-bytes/cs-bytes were missing from every IIS log until 2026-11-14).
+- name: Run IIS logging script
+  ansible.windows.win_powershell:
+    script: "{{ lookup('ansible.builtin.file', 'configure_iis_logging.ps1') }}"
+  

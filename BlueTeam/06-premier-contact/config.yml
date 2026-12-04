@@ -1,0 +1,10 @@
+name: '[6/12] Premier contact'
+category: BlueTeam
+points: 100
+type: investigation (lab Ludus partagé)
+description: |
+  Le dépôt du webshell marque le **premier accès** de l'attaquant au serveur. À quelle date et heure (**UTC**) ce dépôt a-t-il eu lieu ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{2026-01-15_09:42:07}`

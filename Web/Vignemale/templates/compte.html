@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Mon compte{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Mon compte</h1>
+  <p>Identifiant : <strong>{{ user.sub }}</strong></p>
+  <p>Formule : {{ tier_label }}</p>
+  {% if tier_label == "Habitué" %}
+    <p>Merci de votre fidélité ! Vous pouvez <a href="{{ url_for('reservation') }}">réserver votre nuitée</a>.</p>
+  {% else %}
+    <p>La réservation en ligne est réservée aux membres Habitués. <a href="{{ url_for('abonnement') }}">Devenir Habitué</a></p>
+  {% endif %}
+</section>
+{% endblock %}

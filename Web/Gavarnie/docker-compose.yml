@@ -1,0 +1,30 @@
+# Une seule instance pour tout le CTF (multijoueur : tous les joueurs dans le même cirque).
+# CHALLENGE_PORT est calculé par deploy_challenges (Web=20, id 0 -> 20000), l'edge Caddy
+# (gavarnie.pyr-ctf.fr) pointe dessus.
+services:
+  gavarnie:
+    build: .
+    ports:
+      - "${CHALLENGE_PORT:-20000}:8080"
+    env_file:
+      # Le code du jetpack des admins (GAVARNIE_JETPACK_CODE=<16 hexa>), hors du dossier du
+      # challenge. Absent : pas de jetpack.
+      - path: ${GAVARNIE_ENV_FILE:-/etc/pyrctf/gavarnie.env}
+        required: false
+    environment:
+      DIST_DIR: /challenge/dist
+      CAVE_DIST_DIR: /challenge_grotte/dist
+    volumes:
+      # Tout le dossier plutôt que ./dist : dist/ n'existe pas avant le premier build par
+      # équipe, et Docker le créerait alors en root.
+      - ".:/challenge:ro"
+      # Le 2e challenge, Web/Casteret (la grotte) : pas de service à lui, ses codes et flags
+      # sont lus ici, dans le dossier voisin ../Casteret (qui doit exister).
+      - type: bind
+        source: ${CAVE_CHALLENGE_DIR:-../Casteret}
+        target: /challenge_grotte
+        read_only: true
+        bind:
+          create_host_path: false
+    mem_limit: 256m
+    restart: unless-stopped

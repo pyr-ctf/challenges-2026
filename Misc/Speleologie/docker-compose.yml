@@ -1,0 +1,17 @@
+# Un seul bot Discord pour tout le CTF (pas d'instance par équipe), aucun port publié : il
+# n'ouvre que des connexions sortantes vers Discord.
+services:
+  speleologie:
+    build: .
+    env_file:
+      # Le token du bot, hors du dossier du challenge par défaut.
+      # Mise en place : voir README.md. En local : SPELEOLOGIE_ENV_FILE=.env docker compose up
+      - path: ${SPELEOLOGIE_ENV_FILE:-/etc/pyrctf/speleologie.env}
+        required: false
+    environment:
+      DIST_DIR: /challenge/dist
+    volumes:
+      # Tout le dossier plutôt que ./dist : dist/ n'existe pas avant le premier build par
+      # équipe, et Docker le créerait alors en root.
+      - ".:/challenge:ro"
+    restart: unless-stopped

@@ -1,0 +1,15 @@
+name: Rubber Stamp
+category: Realist
+points: 200
+type: docker (une instance par équipe)
+port: 80
+description: |
+  La DSI de **Transpyr Logistique** a automatisé ses demandes d'accès avec n8n : on remplit un formulaire, le référent valide « en un clic » depuis un e-mail, et le demandeur est notifié automatiquement.
+
+  Vous êtes un prestataire externe. Le coffre-fort des secrets de la DSI vous est évidemment interdit... Récupérez son code d'ouverture.
+
+  Lancez votre instance : le portail et votre messagerie de prestataire y sont accessibles.
+
+  Format du flag : `pyr-ctf{FLAG}`
+
+  /!\ L'instance met environ 2 minutes à démarrer /!\

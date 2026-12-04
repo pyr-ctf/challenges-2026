@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+// Transpyr helpdesk — create an incident ticket (called by the n8n "Déclaration d'incident"
+// workflow through an Execute Command node).
+//
+// usage: new-ticket <ticket-id> <site> <severity> <summary> [reporter]
+//        new-ticket --b64 <ticket-id> <site> <severity> <summary-base64> [reporter-base64]
+//
+//   --b64   summary (and reporter) are base64-encoded (UTF-8): safe for any free text,
+//           nothing to quote in the command line.
+//
+// Writes /srv/tickets/<ticket-id>.json and prints it.
+const fs = require('fs');
+
+let args = process.argv.slice(2);
+const b64 = args[0] === '--b64';
+if (b64) args = args.slice(1);
+const [ticket, site, severity, rawSummary, rawReporter = ''] = args;
+if (!ticket || !/^[A-Za-z0-9_-]{1,64}$/.test(ticket) || !site || !severity || rawSummary === undefined) {
+  console.error('usage: new-ticket [--b64] <ticket-id> <site> <severity> <summary> [reporter]');
+  process.exit(2);
+}
+const dec = (s) => (b64 ? Buffer.from(s, 'base64').toString('utf8') : s);
+const t = {
+  ticket, site, severity,
+  summary: dec(rawSummary),
+  reporter: dec(rawReporter),
+  created: new Date().toISOString(),
+};
+fs.writeFileSync(`/srv/tickets/${ticket}.json`, JSON.stringify(t, null, 2) + '\n', { mode: 0o644 });
+console.log(JSON.stringify(t));

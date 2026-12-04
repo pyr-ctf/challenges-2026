@@ -1,0 +1,13 @@
+---
+# Load datas
+- import_playbook: data.yml
+  vars:
+    data_path: "../ad/{{domain_name}}/data/"
+  tags: 'data'
+
+- name: Start simulation
+  hosts: attacker
+  become: yes
+  roles:
+    - { role: 'simulation', tags: 'simulation' }
+  

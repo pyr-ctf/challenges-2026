@@ -1,0 +1,8 @@
+name: L'encantada
+category: Stegano
+points: 100
+type: static
+description: |
+  « L'encantada », belle chanson de Nadau, lisez-la jusqu'au bout.
+
+  Format du flag : `pyr-ctf{FLAG}`

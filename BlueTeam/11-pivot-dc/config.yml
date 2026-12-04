@@ -1,0 +1,10 @@
+name: '[11/12] Pivot vers le DC'
+category: BlueTeam
+points: 150
+type: investigation (lab Ludus partagé)
+description: |
+  À quelle date et heure (UTC) l'attaquant a-t-il ouvert sa première session sur le contrôleur de domaine avec ce compte ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{2026-01-15_11:20:34}`

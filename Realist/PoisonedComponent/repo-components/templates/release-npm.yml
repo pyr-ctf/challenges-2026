@@ -1,0 +1,29 @@
+spec:
+  inputs:
+    dist:
+      default: dist
+      description: "Build output directory to publish."
+    registry:
+      default: "npm.isard.local"
+      description: "Internal npm registry host."
+---
+# release-npm — publishes @isard/ui to Isard Labs' internal npm registry.
+#
+# This component is *included* by consumer projects (e.g. isard-ui) and its job runs inside
+# the consumer's pipeline. It is meant to run only in the protected, scheduled release
+# pipeline of the consumer, where the protected+masked $NPM_TOKEN publish token is available.
+"publish @isard/ui":
+  stage: release
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  script:
+    - echo "[release-npm] publishing '$[[ inputs.dist ]]' to $[[ inputs.registry ]]"
+    - |
+      if [ -z "$NPM_TOKEN" ]; then
+        echo "[release-npm] NPM_TOKEN not available (unprotected pipeline?), nothing to do"
+        exit 0
+      fi
+    - echo "//$[[ inputs.registry ]]/:_authToken=${NPM_TOKEN}" > .npmrc
+    - echo "[release-npm] authenticated to $[[ inputs.registry ]]"
+    - echo "[release-npm] published @isard/ui@2.4.${CI_PIPELINE_IID}"
+    - rm -f .npmrc

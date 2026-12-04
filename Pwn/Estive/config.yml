@@ -1,0 +1,12 @@
+name: '[2/2] Estive'
+category: Pwn
+points: 200
+type: static
+description: |
+  Là-haut, le berger tient un registre bien plus sérieux : seize cases, numérotées, tenues au crayon. Quand une bête s'en va, il gomme et réécrit par-dessus.
+
+  Son chien Patou, lui, n'oublie jamais une case.
+
+  La coopérative échange la Tomme d'Or contre un bon d'achat d'au moins 1000 écus. Tape `/start` avec le code de ton équipe ci-dessous, puis `/rules`.
+
+  Format du flag : `pyr-ctf{FLAG}`

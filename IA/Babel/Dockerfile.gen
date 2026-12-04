@@ -1,0 +1,17 @@
+# Image de génération (pas une instance) : elle lance gen_original.py, voir le README.
+# Les polices sont celles de gen_original.py (chemins Debian) ; une police absente est écartée
+# par le script, mais il faut au moins une police par langue.
+FROM python:3.12-slim
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      fonts-dejavu-core fonts-freefont-ttf fonts-liberation fonts-crosextra-carlito \
+      fonts-crosextra-caladea fonts-noto-cjk fonts-ipafont-gothic libraqm0 \
+ && rm -rf /var/lib/apt/lists/*
+
+# libraqm0 ci-dessus : Pillow en a besoin pour le texte RTL (arabe).
+RUN pip install --no-cache-dir pillow numpy fonttools
+
+COPY gen_original.py /app/gen_original.py
+WORKDIR /app
+ENTRYPOINT ["python3", "/app/gen_original.py"]

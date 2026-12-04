@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Réservation confirmée{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Réservation confirmée</h1>
+  <p>Arrivée le {{ booking.arrivee.strftime('%d/%m/%Y') }}, {{ booking.nuits }} nuit(s), {{ booking.personnes }} personne(s).</p>
+  <p class="code">Code de réservation : <strong>{{ flag }}</strong></p>
+  <p>Présentez ce code au gardien à votre arrivée. Bonne montée !</p>
+</section>
+{% endblock %}

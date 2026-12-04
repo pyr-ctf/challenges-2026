@@ -1,0 +1,11 @@
+name: Balaitous
+category: Web
+points: 100
+type: docker (une instance par équipe)
+port: 5000
+description: |
+  Le **Bureau des Guides du Balaitous** recrute. Vous postulez, mais la liste d'attente est loin d'être en votre faveur...
+
+  Lancez votre instance pour accéder au portail de recrutement.
+
+  Format du flag : `pyr-ctf{FLAG}`

@@ -1,0 +1,6 @@
+dist/
+_local/
+solve.sh
+*.md
+config.yml
+flag.txt

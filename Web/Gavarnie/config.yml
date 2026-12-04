@@ -1,0 +1,12 @@
+name: '[1/2] Gavarnie'
+category: Web
+points: 200
+type: docker (instance partagée)
+description: |
+  Au fond du cirque de Gavarnie, 1 500 mètres de parois tout autour. Tout là-haut, la brèche de Roland, et sur la brèche un cairn : signe le registre du sommet, il t'attend.
+
+  Le cirque est partagé : tous les grimpeurs du CTF y sont en même temps, tu les croiseras. Les isards, eux, ont l'air de monter sans le moindre effort…
+
+  Entre par le lien de ton équipe ci-dessous.
+
+  Format du flag : `pyr-ctf{FLAG}`

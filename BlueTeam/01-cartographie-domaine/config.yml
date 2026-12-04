@@ -1,0 +1,10 @@
+name: '[1/12] Cartographie du domaine'
+category: BlueTeam
+points: 50
+type: investigation (lab Ludus partagé)
+description: |
+  Bienvenue analyste. Un incident est suspecté sur l'environnement surveillé. Pour commencer en douceur, identifiez le **nom de domaine Active Directory** des machines qui remontent dans le SIEM (Elastic / Kibana).
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{domaine.tld}`

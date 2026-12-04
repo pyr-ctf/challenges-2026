@@ -1,0 +1,10 @@
+name: '[10/12] Compte à hauts privilèges'
+category: BlueTeam
+points: 150
+type: investigation (lab Ludus partagé)
+description: |
+  L'attaquant a récupéré les identifiants d'un **administrateur de domaine** (dont une tâche planifiée s'exécute régulièrement dans le domaine). Quel est son identifiant ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{username}`

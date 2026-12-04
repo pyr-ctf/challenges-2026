@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Txoko des Patous · Iratzeburu</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <svg class="ridge" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0 220 L120 150 L210 190 L330 90 L430 170 L540 120 L650 190 L760 60 L880 170 L990 110 L1100 180 L1220 100 L1330 160 L1440 120 L1440 320 L0 320Z"/>
+    <path class="near" d="M0 270 L150 210 L260 250 L400 180 L520 240 L640 200 L780 260 L900 190 L1040 250 L1160 210 L1300 260 L1440 220 L1440 320 L0 320Z"/>
+  </svg>
+
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✚</span>
+      <div>
+        <div class="name">Txoko des Patous</div>
+        <div class="sub">Bar · Iratzeburu · col d'Ahusquy par le sentier</div>
+      </div>
+    </div>
+    <div class="badge"><span class="led"></span> ARTZAIN™ surveille la porte</div>
+  </header>
+
+  <main class="grid">
+    <section class="card brief">
+      <h2>Le règlement de la maison</h2>
+      <p>Au Txoko, on ne sert <b>que les patous</b>. À la porte, la caméra <b>ARTZAIN</b>
+         (« le berger ») regarde qui entre. Derrière le comptoir, Mattin compare avec la photo
+         prise de vous au col : si ce n'est pas vous, c'est un faux.</p>
+      <p class="warn">Tout intrus se fait canarder à la pelote par les pilotaris du bar.
+         Ils ne ratent jamais.</p>
+      <dl class="slip">
+        <dt>Clientèle admise</dt><dd>patous (« Great Pyrenees »)</dd>
+        <dt>Votre photo prise au col</dt><dd><a href="/files/objet.png" download>objet.png</a></dd>
+        <dt>Notice de la caméra</dt><dd><a href="/files/preprocess.py" download>preprocess.py</a></dd>
+        <dt>Seuil d'entrée</dt><dd>« Great Pyrenees » ≥ 80 %</dd>
+        <dt>Tolérance de Mattin</dt><dd>8/255 par pixel</dd>
+      </dl>
+      <figure class="declared">
+        <img src="/files/objet.png" alt="Votre photo prise au col" width="224" height="224">
+        <figcaption>Vous, au col. Pas vraiment un patou.</figcaption>
+        <figcaption class="credit" id="credit"></figcaption>
+      </figure>
+    </section>
+
+    <section class="card airlock">
+      <div class="camera" aria-hidden="true">
+        <div class="cam-body"><span class="lens"></span><span class="rec"></span></div>
+      </div>
+
+      <div class="door-frame">
+        <div class="lintel">TXOKO · PATUAK BAKARRIK</div>
+        <div class="behind" id="behind">
+          <div class="vault">Bienvenue au comptoir</div>
+          <div class="glass" aria-hidden="true">🍷</div>
+          <code id="flag"></code>
+        </div>
+        <div class="door left" id="doorL"><span class="panel"></span><span class="panel"></span></div>
+        <div class="door right" id="doorR"><span class="panel"></span><span class="panel"></span></div>
+
+        <div class="monitor" id="monitor">
+          <div class="screen" id="screen">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <img id="preview" alt="" hidden>
+            <div class="scanline" id="scanline"></div>
+            <div class="placeholder" id="placeholder">PERSONNE<br>À LA PORTE</div>
+            <div class="hud" id="hud"></div>
+          </div>
+          <div class="monitor-label">ARTZAIN · CAM PORTE</div>
+        </div>
+        <div class="volley" id="volley" aria-hidden="true"></div>
+      </div>
+
+      <form id="form">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/png" required>
+          <span id="dropText">Déposez votre photo (PNG 224×224) ou cliquez</span>
+        </label>
+        <button type="submit" id="go">Se présenter à la porte</button>
+      </form>
+
+      <div class="status" id="status" aria-live="polite">Porte fermée. Les pilotaris attendent.</div>
+
+      <div class="readout" id="readout" hidden>
+        <div class="row"><span>Mattin (écart avec la photo du col)</span><span id="linfTxt"></span></div>
+        <div class="bar"><i id="linfBar"></i><b class="mark" style="left:100%"></b></div>
+        <div class="row"><span>ARTZAIN : « Great Pyrenees »</span><span id="tgtTxt"></span></div>
+        <div class="bar"><i id="tgtBar"></i><b class="mark" style="left:80%"></b></div>
+        <ol class="top3" id="top3"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>Txoko des Patous. Ici, on ne discute pas avec les pilotaris.</footer>
+  <script src="/static/sas.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<div class="two-cols">
+  <aside>
+    <div class="fiche">
+      <h2>Refuge du Vignemale</h2>
+      <p class="alt">2651 m</p>
+      <p>Massif du Vignemale · Hautes-Pyrénées</p>
+      <dl>
+        <dt>Gardien</dt>
+        <dd>Gaston Pèlerin</dd>
+        <dt>Période gardée</dt>
+        <dd>Du 30 mai au 10 octobre 2027 (selon l'enneigement)</dd>
+        <dt>Hors gardiennage</dt>
+        <dd>Local d'hiver ouvert toute l'année, 19 couchages</dd>
+        <dt>Gestionnaire</dt>
+        <dd>La Cordée Pyrénéenne</dd>
+      </dl>
+    </div>
+  </aside>
+  <div>
+    <section class="card news">
+      <h2>Actualités 2027</h2>
+      <article>
+        <h3>Ouverture de la saison gardée</h3>
+        <p>Gaston et son équipe vous accueilleront à partir du 30 mai 2027. Comme chaque année, la réservation en ligne est ouverte en priorité aux membres <strong>Habitués</strong>.</p>
+      </article>
+      <article>
+        <h3>Adhésions Habitué : c'est complet</h3>
+        <p>Victimes de leur succès, les adhésions Habitué sont closes pour toute la saison. <a href="{{ url_for('abonnement') }}">En savoir plus</a></p>
+      </article>
+      <article>
+        <h3>Route de la vallée fermée</h3>
+        <p>La piste qui remonte la vallée reste fermée aux véhicules jusqu'à fin mai. Prévoyez une heure de marche supplémentaire. <a href="{{ url_for('acces') }}">Accès au refuge</a></p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Mot du gardien</h2>
+      <p>« Là-haut, on vit au rythme du glacier : départs à la frontale pour les cordées du sommet, soupe chaude pour ceux qui arrivent trempés, et des couchers de soleil qu'on ne se lasse pas de regarder depuis la terrasse. Montez léger, montez tôt, et surtout : réservez ! »</p>
+      <p class="small">Gaston Pèlerin, gardien du refuge</p>
+    </section>
+
+    <section class="card">
+      <h2>Le plus haut refuge gardé du massif</h2>
+      <p>Accroché à 2651 m au pied des faces nord du Vignemale, le refuge domine le glacier et toute la vallée. C'est le point de départ de la voie normale vers le sommet, une étape attendue de la grande traversée des Pyrénées, et un balcon unique pour observer isards, gypaètes et marmottes.</p>
+      <div class="chiffres">
+        <div><strong>58</strong> couchages en période gardée</div>
+        <div><strong>6</strong> dortoirs</div>
+        <div><strong>1899</strong> année de construction</div>
+      </div>
+      <a class="button" href="{{ url_for('reservation') }}">Réserver une nuitée</a>
+    </section>
+  </div>
+</div>
+{% endblock %}

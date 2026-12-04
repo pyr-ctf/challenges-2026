@@ -1,0 +1,2 @@
+# Isard toolchain, version figée. Modifier ce fichier invalide le cache CI.
+isard-toolchain 2.4.1

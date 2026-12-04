@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>PYR-CTF</title>
+  <style>
+    :root { --bg:#050805; --text:#b8f5c4; --muted:#4f7a58; --accent:#00ff66; --line:#123a1d; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+           font: 16px/1.6 ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+           display: flex; align-items: center; justify-content: center; padding: 16px; }
+    main { max-width: 640px; width: 100%; text-align: center; }
+    h1 { margin: 0 0 8px; font-size: 2rem; color: var(--accent); letter-spacing: .08em;
+         text-shadow: 0 0 12px rgba(0,255,102,.45); }
+    p { margin: 0; color: var(--muted); }
+    .cursor::after { content: "_"; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .flag { display: inline-block; margin-top: 20px; padding: 12px 18px; border: 1px solid var(--line);
+            border-radius: 6px; color: var(--accent); user-select: all; word-break: break-all; }
+  </style>
+</head>
+<body>
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Mon profil - Bureau des Guides du Balaïtous{% endblock %}
+{% block content %}
+<h1>Mon profil</h1>
+
+{% if flag %}
+<div class="flag-banner">
+  <strong>Bravo, vous êtes premier sur liste d'attente !</strong>
+  <p>Le comité de sélection a retenu votre candidature. Voici votre code de confirmation :</p>
+  <code>{{ flag }}</code>
+</div>
+{% endif %}
+
+{% if candidate %}
+  {% if not flag %}
+  <div class="wait-banner">
+    <p>L'analyse des CV n'a pas encore commencé.</p>
+    <p>Vous êtes actuellement <span class="position">{{ candidate.position }}{% if candidate.position == 1 %}er{% else %}e{% endif %}</span> sur liste d'attente.</p>
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <h2>Ma candidature</h2>
+    <p><strong>Nom :</strong> {{ candidate.full_name }}</p>
+    <p><strong>Position :</strong> {{ candidate.position }}{% if candidate.position == 1 %}er{% else %}e{% endif %} sur liste d'attente</p>
+    {% if candidate.cv_filename %}
+    <p style="margin-top: 14px;">
+      <a class="button secondary" href="{{ url_for('view_cv', filename=candidate.cv_filename) }}">Voir mon CV</a>
+      <a class="button secondary" href="{{ url_for('modifier_cv') }}">Mettre à jour mon CV</a>
+    </p>
+    <form method="post" action="{{ url_for('annuler_candidature') }}" style="margin-top: 10px;">
+      <button type="submit" style="background:var(--rouge);font-size:12px;padding:6px 12px;" onclick="return confirm('Annuler votre candidature ?')">Annuler ma candidature</button>
+    </form>
+    {% endif %}
+  </div>
+{% else %}
+  <div class="notice">
+    <p>Vous n'avez pas encore déposé de candidature.</p>
+    <p><a href="{{ url_for('postuler') }}">Postuler maintenant</a></p>
+  </div>
+{% endif %}
+{% endblock %}

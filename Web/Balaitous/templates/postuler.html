@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Postuler - Bureau des Guides du Balaïtous{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Déposer ma candidature</h1>
+  <p>Remplissez le formulaire ci-dessous et joignez votre CV au <strong>format PDF</strong>.</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form class="form" method="post" enctype="multipart/form-data">
+    <label>Nom complet
+      <input type="text" name="full_name" value="{{ full_name|default('') }}" required>
+    </label>
+    <label>CV (PDF uniquement)
+      <input type="file" name="cv" accept=".pdf" required>
+    </label>
+    <div><button type="submit">Envoyer ma candidature</button></div>
+  </form>
+</div>
+{% endblock %}

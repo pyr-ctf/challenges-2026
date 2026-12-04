@@ -1,0 +1,11 @@
+---
+# Load datas
+- import_playbook: data.yml
+  vars:
+    data_path: "../ad/{{domain_name}}/data/"
+  tags: 'data'
+
+- name: Install Sysmon agent on windows vms & enhance logging
+  hosts: splunk_elk_log
+  roles:
+    - { role: 'telemetry', tags: 'agent' }

@@ -1,0 +1,50 @@
+# Les 9 questions du QCM.
+#
+# - image   : fichier dans images/ (son nom n'est jamais exposé aux joueurs, l'app sert
+#             les photos sous /image/<position> ; elles sont déjà
+#             débarrassées de leurs métadonnées EXIF/GPS)
+# - question: texte affiché sous la photo
+# - choices : exactement 4 propositions
+# - answer  : index (0-3) de la bonne réponse dans `choices`
+# - late    : optionnel, true = toujours placée dans le dernier tiers du quiz (photo difficile)
+#
+# L'ordre des questions ET l'ordre des 4 choix sont mélangés par équipe (dérivés du flag),
+# l'ordre ici n'a donc aucune importance pour les joueurs.
+questions:
+  - image: image1.jpg
+    question: "Quel est l'objet caviardé ?"
+    choices: ["Tonneau", "Tracteur", "Table", "Voiture"]
+    answer: 1
+  - image: image2.jpg
+    late: true   # photo difficile : toujours dans le dernier tiers du quiz (quiz.py)
+    question: "Quel est l'objet caviardé ?"
+    choices: ["Phare", "Éolienne", "Pylône", "Rien !"]
+    answer: 2
+  - image: image3.jpg
+    question: "De quelle marque est la voiture blanche caviardée ?"
+    choices: ["Peugeot", "Renault", "Volkswagen", "Toyota"]
+    answer: 2
+  - image: image4.jpg
+    question: "De quelle couleur est le banc suspendu caviardé ?"
+    choices: ["Vert", "Rouge", "Bleu", "Marron"]
+    answer: 1
+  - image: image5.jpg
+    question: "De quelle couleur est le couvercle de la poubelle caviardée ?"
+    choices: ["Bleu", "Jaune", "Vert", "Gris"]
+    answer: 0
+  - image: image6.jpg
+    question: "Quel bâtiment est dessiné sur le panneau caviardé ?"
+    choices: ["Une église", "Un phare", "Un moulin", "Un château"]
+    answer: 0
+  - image: image7.jpg
+    question: "De quelles couleurs est le phare caviardé ?"
+    choices: ["Blanc et rouge", "Blanc et vert", "Noir et blanc", "Entièrement blanc"]
+    answer: 0
+  - image: image8.jpg
+    question: "Qu'est-ce qui est caviardé ?"
+    choices: ["Un chat", "Un phare", "Un burger", "Un chien"]
+    answer: 2
+  - image: image9.jpg
+    question: "Qu'est-ce qui est caviardé ?"
+    choices: ["Une fenêtre", "Rien !", "Un nichoir", "Une lanterne"]
+    answer: 0

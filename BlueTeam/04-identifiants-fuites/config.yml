@@ -1,0 +1,10 @@
+name: '[4/12] Identifiants fuités'
+category: BlueTeam
+points: 100
+type: investigation (lab Ludus partagé)
+description: |
+  Pendant sa reconnaissance, l'attaquant a cherché des fichiers sensibles oubliés sur le serveur web. L'un d'eux contenait des identifiants, qu'il a ensuite réutilisés pour s'authentifier sur l'application. Quel est le **nom du compte** concerné ?
+
+  Les identifiants sont visibles [ici](https://ctfd.pyr-ctf.fr/team).
+
+  Format du flag : `pyr-ctf{...}` — exemple : `pyr-ctf{username}`

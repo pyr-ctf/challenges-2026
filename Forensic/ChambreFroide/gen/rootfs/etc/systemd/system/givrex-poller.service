@@ -1,0 +1,11 @@
+[Unit]
+Description=Givrex Boreal poller
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/givrex-poller
+Restart=always
+User=givrex
+
+[Install]
+WantedBy=multi-user.target

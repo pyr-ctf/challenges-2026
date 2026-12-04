@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Réservation refusée{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Réservation refusée</h1>
+  <p class="error">La réservation en ligne est réservée aux membres Habitués de la Cordée Pyrénéenne.</p>
+  <p>Votre formule actuelle : {{ tier_label }}. <a href="{{ url_for('abonnement') }}">Devenir Habitué</a></p>
+</section>
+{% endblock %}

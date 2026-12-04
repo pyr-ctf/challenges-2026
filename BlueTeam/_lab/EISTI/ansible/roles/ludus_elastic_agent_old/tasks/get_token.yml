@@ -1,0 +1,20 @@
+- name: Fail if no elastic VM name provided
+  ansible.builtin.fail:
+    msg: "ludus_elastic_vm_name is not defined"
+  when: ludus_elastic_vm_name is not defined or ludus_elastic_vm_name | length == 0
+
+- name: Get the enrollment-token from the server
+  ansible.builtin.slurp:
+    path: "{{ ludus_elastic_container_install_path }}/enrollment_token.txt"
+  register: token_slurp
+  delegate_to: "{{ ludus_elastic_vm_name }}"
+  ignore_errors: true
+
+- name: Fail if we didn't get a token
+  ansible.builtin.fail:
+    msg: "Unable to get an enrollment token from {{ ludus_elastic_vm_name }}"
+  when: token_slurp is failed
+
+- name: Set the token
+  ansible.builtin.set_fact:
+    ludus_elastic_enrollment_token: "{{ token_slurp.content | b64decode | trim }}"

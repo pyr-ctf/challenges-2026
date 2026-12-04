@@ -1,0 +1,10 @@
+name: Speleologie
+category: Misc
+points: 150
+type: static
+description: |
+  Au fond du gouffre de la Pierre Saint-Martin, la corde est là, la sortie quelque part au-dessus, à travers un dédale de galeries. Et ta lampe frontale clignote : plus que 10 secondes de batterie.
+
+  Le spéléologue t'attend sur Discord. Tape `/rules` pour les règles, puis `/start` avec le code de ton équipe.
+
+  Format du flag : `pyr-ctf{FLAG}`

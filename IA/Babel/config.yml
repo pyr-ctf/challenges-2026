@@ -1,0 +1,10 @@
+name: Babel
+category: IA
+points: 200
+type: static
+description: |
+  Une page de texte immense, 8000 x 8000 pixels, où l'on a mélangé des phrases dans dix langues et plusieurs alphabets : français, anglais, espagnol, allemand, russe, grec, arabe, chinois, japonais, coréen. Les polices et les langues changent même au milieu d'une ligne.
+
+  Téléchargez l'image. Quelque part dans ce mur de texte, une phrase annonce le flag de votre équipe. Elle n'a ni police ni mise en forme qui la distingue du reste.
+
+  Format du flag : `pyr-ctf{FLAG}`

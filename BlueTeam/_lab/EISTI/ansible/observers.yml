@@ -1,0 +1,86 @@
+- import_playbook: data.yml
+  vars:
+    data_path: "../ad/{{domain_name}}/data/"
+  tags: 'data'
+
+# Change Observers accounts file below
+# Currently : user;password;shareName
+# Location: ../ad/{{domain_name}}/data/observers_users.csv
+
+# This playbook creates observer accounts, permissions, file shares, etc. for the observers in the simulation.
+- name: Read accounts CSV
+  community.general.read_csv:
+    path: "../ad/{{domain_name}}/data/observers_users.csv"
+    delimiter: ";"
+  register: observers_csv
+  delegate_to: localhost
+  run_once: true
+
+# Create Observers group, used for RDP perm
+- name: Create Observers group
+  win_group:
+    name: Observers
+    state: present
+
+# Create observer accounts, permissions, etc.
+- name: Create observer accounts
+  win_user:
+    name: "{{ item.user }}"
+    password: "{{ item.password }}"
+    state: present
+    groups:
+      - "Observers"
+    groups_action: add
+    update_password: on_create
+    password_never_expires: yes
+  loop: "{{ observers_csv.list }}"
+
+# Create file share for observer, with permissions for observer accounts
+- name: Create observer folders
+  win_file:
+    path: "C:\\Shares\\{{ item.shareName }}"
+    state: directory
+  loop: "{{ observers_csv.list }}"
+
+# Set share permissions for observer accounts
+- name: Set NTFS permissions
+  win_acl:
+    path: "C:\\Shares\\{{ item.shareName }}"
+    user: "{{ item.user }}"
+    rights: FullControl
+    type: allow
+    state: present
+    inheritance: None
+  loop: "{{ observers_csv.list }}"
+
+- name: Add Administrators permissions
+  win_acl:
+    path: "C:\\Shares\\{{ item.shareName }}"
+    user: "Administrators"
+    rights: FullControl
+    type: allow
+    state: present
+  loop: "{{ observers_csv.list }}"
+
+- name: Add SYSTEM permissions
+  win_acl:
+    path: "C:\\Shares\\{{ item.shareName }}"
+    user: "SYSTEM"
+    rights: FullControl
+    type: allow
+    state: present
+  loop: "{{ observers_csv.list }}"
+
+# create Oberserver group with RDP permissions on DC, and permissions to read event logs, etc.
+- name: Create SMB shares
+  win_share:
+    name: "{{ item.shareName }}"
+    path: "C:\\Shares\\{{ item.shareName }}"
+    description: "Private share for {{ item.user }}"
+    full: "{{ item.user }}"
+    change: ""
+    read: ""
+    state: present
+  loop: "{{ observers_csv.list }}"
+
+

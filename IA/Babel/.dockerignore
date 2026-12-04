@@ -1,0 +1,5 @@
+dist/
+*.png
+*.json
+flag.txt
+solve/

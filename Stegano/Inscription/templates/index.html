@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>PYR-CTF</h1>
+  <p class="cursor">{% if not_found %}404 - rien ici{% else %}rien à voir ici{% endif %}</p>
+  <p style="margin-top: 8px">Récupérez le path dans le challenge, il vous mènera au flag</p>
+{% endblock %}

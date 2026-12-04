@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Refuge du Vignemale{% endblock %} — 2651 m</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <div class="inner">
+      <div>
+        <a href="{{ url_for('abonnement') }}">Devenir Habitué</a>
+        <a href="{{ url_for('reservation') }}">Réserver</a>
+      </div>
+      <div class="account">
+        {% if user %}
+          <a href="{{ url_for('compte') }}">{{ user.sub }} · {{ tier_label }}</a>
+          <a href="{{ url_for('deconnexion') }}">Déconnexion</a>
+        {% else %}
+          <a href="{{ url_for('connexion') }}">Connexion</a>
+          <a href="{{ url_for('inscription') }}">Créer un compte</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="banner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-name">Refuge du Vignemale</span>
+        <span class="brand-sub">2651 m · Refuge de la Cordée Pyrénéenne</span>
+      </a>
+      {% include "_montagne.html" %}
+    </div>
+    <nav class="menu">
+      <div class="inner">
+        <a href="{{ url_for('index') }}">Accueil</a>
+        <a href="{{ url_for('refuge') }}">Le refuge</a>
+        <a href="{{ url_for('tarifs') }}">Tarifs</a>
+        <a href="{{ url_for('acces') }}">Accès</a>
+        <a href="{{ url_for('abonnement') }}">Devenir Habitué</a>
+        <a class="cta" href="{{ url_for('reservation') }}">Réserver</a>
+      </div>
+    </nav>
+  </header>
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <p>Refuge du Vignemale · 2651 m · Gardien : Gaston Pèlerin · La Cordée Pyrénéenne</p>
+      <p>Téléphone du refuge (période gardée) : 05 00 00 26 51</p>
+      <p class="fiction">Site fictif — PYR-CTF 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

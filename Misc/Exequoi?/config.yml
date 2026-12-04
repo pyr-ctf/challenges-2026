@@ -1,0 +1,10 @@
+name: Exequoi?
+category: Misc
+points: 200
+type: image Exegol (docker)
+description: |
+  Apprenez à maîtriser ce couteau suisse : votre équipe a sa propre image Exegol, le flag y est caché en 6 parties.
+
+  Chaque partie fait 2 caractères hexadécimaux.
+
+  Format du flag : `pyr-ctf{exequoi-partie1partie2partie3partie4partie5partie6}`

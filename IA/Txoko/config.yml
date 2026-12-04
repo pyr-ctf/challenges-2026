@@ -1,0 +1,13 @@
+name: Txoko
+category: IA
+points: 150
+type: docker (une instance par équipe)
+port: 8000
+description: |
+  Au-dessus d'Iratzeburu, le **Txoko des Patous** est un bar basque où l'on ne sert **que les patous**. À la porte, la caméra à IA **ARTZAIN™** regarde qui entre, et Mattin, derrière le comptoir, compare avec la photo prise de vous au col.
+
+  Vous n'êtes pas un patou. Les intrus, eux, se font canarder à la pelote par les pilotaris de la maison.
+
+  Entrez quand même et faites-vous servir. Votre photo et la notice de la caméra sont sur votre instance.
+
+  Format du flag : `pyr-ctf{FLAG}`

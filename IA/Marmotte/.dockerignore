@@ -1,0 +1,6 @@
+# Organizer-side only: write-up, notes and tests must never end up in the challenge image.
+README.md
+CREATION.md
+flag.txt
+tests/
+__pycache__/

@@ -1,0 +1,27 @@
+# isard-ui CI
+#
+# - Merge requests (y compris depuis un fork : isard-bot relance leur pipeline dans le
+#   projet principal, cf. CONTRIBUTING.md) : build.
+# - Pipeline programmé sur main : build + publication de @isard/ui sur le registre npm
+#   interne, via notre composant CI/CD partagé isard/ci-components/release-npm. NPM_TOKEN
+#   est une variable protégée (exposée seulement aux pipelines des branches protégées).
+
+stages: [build, release]
+
+# On suit @~latest pour recevoir automatiquement la dernière version du composant.
+include:
+  - component: $CI_SERVER_FQDN/isard/ci-components/release-npm@~latest
+    inputs:
+      dist: dist
+
+build:
+  stage: build
+  script:
+    - ./scripts/bootstrap-toolchain.sh
+    - .toolchain/bin/isard-build src dist
+  artifacts:
+    paths: [dist/]
+    expire_in: 1 day
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "schedule"
